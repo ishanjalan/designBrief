@@ -551,6 +551,92 @@
     .scorer-result.band-excel .scorer-total { color: var(--ink-mid); }
     .scorer-result.band-excel .scorer-band { color: var(--ink); }
 
+    /* ── Combined dimension accordions ── */
+    .dim-accs { margin: 0.25rem 0; }
+    .dim-acc {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 0.5rem;
+      background: var(--surface);
+      overflow: hidden;
+      border-left: 3px solid var(--border-strong);
+      transition: border-left-color 0.2s, box-shadow 0.2s;
+    }
+    .dim-acc.open { border-left-color: var(--ink-mid); }
+    .dim-acc-header {
+      width: 100%;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+      display: grid;
+      grid-template-columns: 1.75rem 1fr auto auto;
+      gap: 0.5rem 0.85rem;
+      align-items: center;
+      transition: background 0.15s;
+    }
+    .dim-acc-header:hover { background: var(--surface2); }
+    .dim-acc-num {
+      font-weight: 800;
+      color: var(--text-3);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+    .dim-acc-label { text-align: left; min-width: 0; }
+    .dim-acc-name { font-weight: 700; color: var(--text); font-size: 0.95rem; display: block; line-height: 1.3; }
+    .dim-acc-hint { font-size: 0.8rem; color: var(--text-3); display: block; margin-top: 0.15rem; }
+    .dim-score-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      background: var(--surface3);
+      color: var(--text-3);
+      white-space: nowrap;
+      border: 1px solid var(--border-mid);
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      flex-shrink: 0;
+    }
+    .dim-score-chip.has-score { background: var(--ink-pale); color: var(--ink-mid); border-color: var(--ink-light); }
+    .dim-acc-body { max-height: 0; overflow: hidden; transition: max-height 0.45s ease; }
+    .dim-acc.open .dim-acc-body { max-height: 3200px; }
+    .dim-acc.open .chev { transform: rotate(180deg); }
+    .dim-acc-inner {
+      padding: 1rem 1.1rem 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text-2);
+      line-height: 1.6;
+    }
+    .dim-acc-inner h4 {
+      margin: 1rem 0 0.4rem;
+      color: var(--text-3);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+    }
+    .dim-acc-inner h4:first-child { margin-top: 0; }
+    .dim-acc-inner ul { margin: 0.3rem 0 0.5rem; padding-left: 1.15rem; }
+    .dim-acc-inner li { margin-bottom: 0.25rem; }
+    .dim-score-section {
+      margin-top: 1.1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .dim-score-section h4 { margin-top: 0; }
+    .scoring-ref {
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px dashed var(--border-mid);
+    }
+    .scoring-ref h4 { margin-top: 0; }
+
     /* ── Brief template ── */
     .pre-wrap { position: relative; margin: 1rem 0; }
     .pre-wrap pre {
@@ -797,260 +883,286 @@
           <div class="prog-dot" id="prog-dot-4"></div>
           <span class="prog-text" id="prog-text">0 of 5 scored</span>
         </div>
-        <!-- Dim 1 -->
-        <div class="dim-row" data-dim="0">
-          <div class="dim-num">01</div>
-          <div>
-            <p class="dim-title">Problem clarity</p>
-            <p class="dim-hint">Is the user problem stated, separate from any solution?</p>
-            <div class="level-btns">
-              <button type="button" class="lvl-btn" data-pts="0" onclick="setScore(0,0,this)">None (0)</button>
-              <button type="button" class="lvl-btn" data-pts="5" onclick="setScore(0,5,this)">Vague (5)</button>
-              <button type="button" class="lvl-btn" data-pts="10" onclick="setScore(0,10,this)">Partial (10)</button>
-              <button type="button" class="lvl-btn" data-pts="15" onclick="setScore(0,15,this)">Clear (15)</button>
-              <button type="button" class="lvl-btn" data-pts="20" onclick="setScore(0,20,this)">Excellent (20)</button>
-            </div>
-            <div class="dim-val" id="dim-val-0">—</div>
-          </div>
-        </div>
-        <div class="dim-row" data-dim="1">
-          <div class="dim-num">02</div>
-          <div>
-            <p class="dim-title">User specificity</p>
-            <p class="dim-hint">Is the user segment defined with context and emotional state?</p>
-            <div class="level-btns">
-              <button type="button" class="lvl-btn" data-pts="0" onclick="setScore(1,0,this)">Generic (0)</button>
-              <button type="button" class="lvl-btn" data-pts="5" onclick="setScore(1,5,this)">Named (5)</button>
-              <button type="button" class="lvl-btn" data-pts="10" onclick="setScore(1,10,this)">Partial (10)</button>
-              <button type="button" class="lvl-btn" data-pts="15" onclick="setScore(1,15,this)">Good (15)</button>
-              <button type="button" class="lvl-btn" data-pts="20" onclick="setScore(1,20,this)">Excellent (20)</button>
-            </div>
-            <div class="dim-val" id="dim-val-1">—</div>
-          </div>
-        </div>
-        <div class="dim-row" data-dim="2">
-          <div class="dim-num">03</div>
-          <div>
-            <p class="dim-title">Success definition</p>
-            <p class="dim-hint">Is there a measurable outcome defining what done looks like?</p>
-            <div class="level-btns">
-              <button type="button" class="lvl-btn" data-pts="0" onclick="setScore(2,0,this)">None (0)</button>
-              <button type="button" class="lvl-btn" data-pts="5" onclick="setScore(2,5,this)">Business (5)</button>
-              <button type="button" class="lvl-btn" data-pts="10" onclick="setScore(2,10,this)">Stories (10)</button>
-              <button type="button" class="lvl-btn" data-pts="15" onclick="setScore(2,15,this)">Metric (15)</button>
-              <button type="button" class="lvl-btn" data-pts="20" onclick="setScore(2,20,this)">Excellent (20)</button>
-            </div>
-            <div class="dim-val" id="dim-val-2">—</div>
-          </div>
-        </div>
-        <div class="dim-row" data-dim="3">
-          <div class="dim-num">04</div>
-          <div>
-            <p class="dim-title">Scope &amp; constraints</p>
-            <p class="dim-hint">Are boundaries, constraints, and out-of-scope items explicit?</p>
-            <div class="level-btns">
-              <button type="button" class="lvl-btn" data-pts="0" onclick="setScore(3,0,this)">None (0)</button>
-              <button type="button" class="lvl-btn" data-pts="5" onclick="setScore(3,5,this)">Vague (5)</button>
-              <button type="button" class="lvl-btn" data-pts="10" onclick="setScore(3,10,this)">Partial (10)</button>
-              <button type="button" class="lvl-btn" data-pts="15" onclick="setScore(3,15,this)">Clear (15)</button>
-              <button type="button" class="lvl-btn" data-pts="20" onclick="setScore(3,20,this)">Excellent (20)</button>
-            </div>
-            <div class="dim-val" id="dim-val-3">—</div>
-          </div>
-        </div>
-        <div class="dim-row" data-dim="4">
-          <div class="dim-num">05</div>
-          <div>
-            <p class="dim-title">Context richness</p>
-            <p class="dim-hint">Is there data, research, or prior context to design from?</p>
-            <div class="level-btns">
-              <button type="button" class="lvl-btn" data-pts="0" onclick="setScore(4,0,this)">None (0)</button>
-              <button type="button" class="lvl-btn" data-pts="5" onclick="setScore(4,5,this)">Minimal (5)</button>
-              <button type="button" class="lvl-btn" data-pts="10" onclick="setScore(4,10,this)">Some (10)</button>
-              <button type="button" class="lvl-btn" data-pts="15" onclick="setScore(4,15,this)">Good (15)</button>
-              <button type="button" class="lvl-btn" data-pts="20" onclick="setScore(4,20,this)">Excellent (20)</button>
-            </div>
-            <div class="dim-val" id="dim-val-4">—</div>
-          </div>
-        </div>
-        <div class="scorer-result" id="scorer-result">
-          <div class="scorer-total" id="scorer-total">0</div>
-          <div class="scorer-right">
-            <p class="scorer-band" id="scorer-band"></p>
-            <p class="scorer-note" id="scorer-note"></p>
-          </div>
-          <button type="button" class="btn btn-secondary" onclick="resetScorer()">Reset</button>
-        </div>
       </div>
 
-      <h2 class="section-title">The five dimensions</h2>
-      <p style="margin:0 0 1rem;color:var(--text-2);font-size:0.93rem">Each accordion below shows what a strong brief includes for that dimension, a concrete weak vs strong example, and the scoring rubric. Open alongside any brief you're reviewing.</p>
+      <div class="dim-accs">
 
-      <div class="accordion" id="dim-1">
-        <button type="button" class="accordion-header" onclick="toggleDim('dim-1')"><span class="chev" aria-hidden="true"></span><span><strong>01 — Problem clarity</strong> <span style="font-weight:400;color:var(--text-3)">0–20 pts</span></span></button>
-        <div class="accordion-body"><div class="accordion-inner">
-          <h4>What's needed</h4>
-          <ul>
-            <li>The user problem — not the solution</li>
-            <li>One paragraph max; JTBD format preferred</li>
-            <li>1–2 verbatim user quotes</li>
-            <li>Current behaviour and why it's a problem</li>
-          </ul>
-          <h4>Example</h4>
-          <div class="compare-grid">
-            <div class="compare-card compare-weak">
-              <div class="compare-label">✕ Weak</div>
-              <p class="compare-quote">"Build a notification badge on the app icon for unread messages."</p>
-              <p class="compare-reason">A solution with no problem stated.</p>
+        <div class="dim-acc open" id="da-0">
+          <button type="button" class="dim-acc-header" onclick="toggleDimAcc('da-0')">
+            <span class="dim-acc-num">01</span>
+            <span class="dim-acc-label">
+              <span class="dim-acc-name">Problem clarity</span>
+              <span class="dim-acc-hint">Is the user problem stated, separate from any solution?</span>
+            </span>
+            <span class="dim-score-chip" id="dim-chip-0">—</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="dim-acc-body"><div class="dim-acc-inner">
+            <h4>What's needed</h4>
+            <ul>
+              <li>The user problem — not the solution</li>
+              <li>One paragraph max; JTBD format preferred</li>
+              <li>1–2 verbatim user quotes</li>
+              <li>Current behaviour and why it's a problem</li>
+            </ul>
+            <h4>Example</h4>
+            <div class="compare-grid">
+              <div class="compare-card compare-weak">
+                <div class="compare-label">✕ Weak</div>
+                <p class="compare-quote">"Build a notification badge on the app icon for unread messages."</p>
+                <p class="compare-reason">A solution with no problem stated.</p>
+              </div>
+              <div class="compare-card compare-strong">
+                <div class="compare-label">✓ Strong</div>
+                <p class="compare-quote">"Users with unread messages return at 12% vs 41% for those who get a nudge. They have no signal something is waiting. (Source: re-engagement cohort, Q2)"</p>
+                <p class="compare-reason">Problem in user terms, backed by data.</p>
+              </div>
             </div>
-            <div class="compare-card compare-strong">
-              <div class="compare-label">✓ Strong</div>
-              <p class="compare-quote">"Users with unread messages return at 12% vs 41% for those who get a nudge. They have no signal something is waiting. (Source: re-engagement cohort, Q2)"</p>
-              <p class="compare-reason">Problem in user terms, backed by data.</p>
+            <div class="dim-score-section">
+              <h4>Score this dimension</h4>
+              <div class="level-btns">
+                <button type="button" class="lvl-btn" onclick="setScore(0,0,this)">None (0)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(0,5,this)">Vague (5)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(0,10,this)">Partial (10)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(0,15,this)">Clear (15)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(0,20,this)">Excellent (20)</button>
+              </div>
             </div>
-          </div>
-          <h4>How to score it</h4>
-          <div class="score-levels">
-            <div class="score-level"><span class="score-pts">0 pts</span><span class="score-desc">No problem stated — only a solution or feature request</span></div>
-            <div class="score-level"><span class="score-pts">5 pts</span><span class="score-desc">Vague problem, stated in business terms, no user-level detail</span></div>
-            <div class="score-level"><span class="score-pts">10–15 pts</span><span class="score-desc">Clear user problem without prescribing a solution; may lack data</span></div>
-            <div class="score-level"><span class="score-pts">20 pts</span><span class="score-desc">Problem from user's perspective, backed by data/quotes, clearly separated from solution</span></div>
-          </div>
-        </div></div>
+            <div class="scoring-ref">
+              <h4>Scoring rubric</h4>
+              <div class="score-levels">
+                <div class="score-level"><span class="score-pts">0 pts</span><span class="score-desc">No problem stated — only a solution or feature request</span></div>
+                <div class="score-level"><span class="score-pts">5 pts</span><span class="score-desc">Vague problem, stated in business terms, no user-level detail</span></div>
+                <div class="score-level"><span class="score-pts">10–15 pts</span><span class="score-desc">Clear user problem without prescribing a solution; may lack data</span></div>
+                <div class="score-level"><span class="score-pts">20 pts</span><span class="score-desc">Problem from user's perspective, backed by data/quotes, clearly separated from solution</span></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="dim-acc" id="da-1">
+          <button type="button" class="dim-acc-header" onclick="toggleDimAcc('da-1')">
+            <span class="dim-acc-num">02</span>
+            <span class="dim-acc-label">
+              <span class="dim-acc-name">User specificity</span>
+              <span class="dim-acc-hint">Is the user segment defined with context and emotional state?</span>
+            </span>
+            <span class="dim-score-chip" id="dim-chip-1">—</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="dim-acc-body"><div class="dim-acc-inner">
+            <h4>What's needed</h4>
+            <ul>
+              <li>Segment (first-time / returning / platform / market)</li>
+              <li>Journey context (where they come from and go next)</li>
+              <li>State of mind (rushed / uncertain / high-stakes)</li>
+              <li>Real user language, verbatim</li>
+            </ul>
+            <h4>Example</h4>
+            <div class="compare-grid">
+              <div class="compare-card compare-weak">
+                <div class="compare-label">✕ Weak</div>
+                <p class="compare-quote">"Mobile users who haven't messaged a host yet."</p>
+                <p class="compare-reason">Too generic — no journey, no emotional state.</p>
+              </div>
+              <div class="compare-card compare-strong">
+                <div class="compare-label">✓ Strong</div>
+                <p class="compare-quote">"First-time guests booking their second stay, arriving from email re-engagement. They're anxious about choosing wrong — 'What if it's not what the photos show?' (Support ticket theme, 847 instances Q3)."</p>
+                <p class="compare-reason">Segment + journey + emotional state + real quote.</p>
+              </div>
+            </div>
+            <div class="dim-score-section">
+              <h4>Score this dimension</h4>
+              <div class="level-btns">
+                <button type="button" class="lvl-btn" onclick="setScore(1,0,this)">Generic (0)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(1,5,this)">Named (5)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(1,10,this)">Partial (10)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(1,15,this)">Good (15)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(1,20,this)">Excellent (20)</button>
+              </div>
+            </div>
+            <div class="scoring-ref">
+              <h4>Scoring rubric</h4>
+              <div class="score-levels">
+                <div class="score-level"><span class="score-pts">0 pts</span><span class="score-desc">No user defined</span></div>
+                <div class="score-level"><span class="score-pts">5 pts</span><span class="score-desc">Demographic only, no journey or emotional context</span></div>
+                <div class="score-level"><span class="score-pts">10–15 pts</span><span class="score-desc">Segment named with partial journey context</span></div>
+                <div class="score-level"><span class="score-pts">20 pts</span><span class="score-desc">Segment + journey + emotional state + real user quotes</span></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="dim-acc" id="da-2">
+          <button type="button" class="dim-acc-header" onclick="toggleDimAcc('da-2')">
+            <span class="dim-acc-num">03</span>
+            <span class="dim-acc-label">
+              <span class="dim-acc-name">Success definition</span>
+              <span class="dim-acc-hint">Is there a measurable outcome defining what "done" looks like?</span>
+            </span>
+            <span class="dim-score-chip" id="dim-chip-2">—</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="dim-acc-body"><div class="dim-acc-inner">
+            <h4>What's needed</h4>
+            <ul>
+              <li>At least one quantified metric with baseline and target</li>
+              <li>User stories in "As a / I want / So that" format</li>
+              <li>Acceptance criteria (specific and testable)</li>
+              <li>Link to a product goal or OKR</li>
+              <li>How it will be measured post-launch</li>
+            </ul>
+            <h4>Example</h4>
+            <div class="compare-grid">
+              <div class="compare-card compare-weak">
+                <div class="compare-label">✕ Weak</div>
+                <p class="compare-quote">"We want users to engage more with the messaging feature."</p>
+                <p class="compare-reason">Unmeasurable — no baseline, no target.</p>
+              </div>
+              <div class="compare-card compare-strong">
+                <div class="compare-label">✓ Strong</div>
+                <p class="compare-quote">"Return-message rate within 24 hours from 23% → 40%. Measured in the re-engagement cohort. Success also includes guest satisfaction score on messaging &gt;4.2/5."</p>
+                <p class="compare-reason">Metric, baseline, target, and measurement method.</p>
+              </div>
+            </div>
+            <div class="dim-score-section">
+              <h4>Score this dimension</h4>
+              <div class="level-btns">
+                <button type="button" class="lvl-btn" onclick="setScore(2,0,this)">None (0)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(2,5,this)">Business (5)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(2,10,this)">Stories (10)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(2,15,this)">Metric (15)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(2,20,this)">Excellent (20)</button>
+              </div>
+            </div>
+            <div class="scoring-ref">
+              <h4>Scoring rubric</h4>
+              <div class="score-levels">
+                <div class="score-level"><span class="score-pts">0 pts</span><span class="score-desc">No success metric of any kind</span></div>
+                <div class="score-level"><span class="score-pts">5 pts</span><span class="score-desc">Business metric only (revenue/conversion) with no user outcome</span></div>
+                <div class="score-level"><span class="score-pts">10–15 pts</span><span class="score-desc">User stories exist but no quantifiable measurement</span></div>
+                <div class="score-level"><span class="score-pts">20 pts</span><span class="score-desc">Goal + Signal + Metric defined; both baseline and target present</span></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="dim-acc" id="da-3">
+          <button type="button" class="dim-acc-header" onclick="toggleDimAcc('da-3')">
+            <span class="dim-acc-num">04</span>
+            <span class="dim-acc-label">
+              <span class="dim-acc-name">Scope &amp; constraints</span>
+              <span class="dim-acc-hint">Are boundaries, constraints, and out-of-scope items explicit?</span>
+            </span>
+            <span class="dim-score-chip" id="dim-chip-3">—</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="dim-acc-body"><div class="dim-acc-inner">
+            <h4>What's needed</h4>
+            <ul>
+              <li>Explicit "out of scope this sprint" list</li>
+              <li>Technical constraints (platform / API / data model)</li>
+              <li>Business constraints (legal / compliance / brand)</li>
+              <li>Timeline or appetite</li>
+              <li>Open questions that don't yet have answers</li>
+            </ul>
+            <h4>Example</h4>
+            <div class="compare-grid">
+              <div class="compare-card compare-weak">
+                <div class="compare-label">✕ Weak</div>
+                <p class="compare-quote">"Build this for mobile. Keep it simple."</p>
+                <p class="compare-reason">No explicit constraints. "Simple" is subjective.</p>
+              </div>
+              <div class="compare-card compare-strong">
+                <div class="compare-label">✓ Strong</div>
+                <p class="compare-quote">"iOS and Android only. Android push notification API limits to one notification per session. Out of scope: email digest, host-side notification settings (next sprint). Deadline: must be QA-ready by March 14."</p>
+                <p class="compare-reason">Platform, API limit, explicit out-of-scope, deadline.</p>
+              </div>
+            </div>
+            <div class="dim-score-section">
+              <h4>Score this dimension</h4>
+              <div class="level-btns">
+                <button type="button" class="lvl-btn" onclick="setScore(3,0,this)">None (0)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(3,5,this)">Vague (5)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(3,10,this)">Partial (10)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(3,15,this)">Clear (15)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(3,20,this)">Excellent (20)</button>
+              </div>
+            </div>
+            <div class="scoring-ref">
+              <h4>Scoring rubric</h4>
+              <div class="score-levels">
+                <div class="score-level"><span class="score-pts">0 pts</span><span class="score-desc">No constraints mentioned at all</span></div>
+                <div class="score-level"><span class="score-pts">5 pts</span><span class="score-desc">Vague constraints ("keep it simple"), no out-of-scope list</span></div>
+                <div class="score-level"><span class="score-pts">10–15 pts</span><span class="score-desc">Some technical constraints named; out-of-scope only implicit</span></div>
+                <div class="score-level"><span class="score-pts">20 pts</span><span class="score-desc">Full constraints, explicit out-of-scope list, open questions documented</span></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="dim-acc" id="da-4">
+          <button type="button" class="dim-acc-header" onclick="toggleDimAcc('da-4')">
+            <span class="dim-acc-num">05</span>
+            <span class="dim-acc-label">
+              <span class="dim-acc-name">Context richness</span>
+              <span class="dim-acc-hint">Is there data, research, or prior context to design from?</span>
+            </span>
+            <span class="dim-score-chip" id="dim-chip-4">—</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="dim-acc-body"><div class="dim-acc-inner">
+            <h4>What's needed</h4>
+            <ul>
+              <li>Analytics on current behaviour with specific metrics</li>
+              <li>User research (link or 1-sentence summary)</li>
+              <li>Comparable experiences (2–3 examples)</li>
+              <li>Prior attempts and why they didn't work</li>
+            </ul>
+            <h4>Example</h4>
+            <div class="compare-grid">
+              <div class="compare-card compare-weak">
+                <div class="compare-label">✕ Weak</div>
+                <p class="compare-quote">"We've had complaints about search."</p>
+                <p class="compare-reason">No data, no research, no prior context.</p>
+              </div>
+              <div class="compare-card compare-strong">
+                <div class="compare-label">✓ Strong</div>
+                <p class="compare-quote">"Search exit rate: 67%. Competitor analysis: Airbnb uses progressive filter reveal, Booking.com uses sticky filter bar. We tried a modal filter in 2022 — users missed it (heatmaps in Figma). Latest usability study: users want to filter but don't see the option."</p>
+                <p class="compare-reason">Analytics, comparables, prior attempt, and research all covered.</p>
+              </div>
+            </div>
+            <div class="dim-score-section">
+              <h4>Score this dimension</h4>
+              <div class="level-btns">
+                <button type="button" class="lvl-btn" onclick="setScore(4,0,this)">None (0)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(4,5,this)">Minimal (5)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(4,10,this)">Some (10)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(4,15,this)">Good (15)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(4,20,this)">Excellent (20)</button>
+              </div>
+            </div>
+            <div class="scoring-ref">
+              <h4>Scoring rubric</h4>
+              <div class="score-levels">
+                <div class="score-level"><span class="score-pts">0 pts</span><span class="score-desc">No context provided</span></div>
+                <div class="score-level"><span class="score-pts">5 pts</span><span class="score-desc">One metric mentioned, nothing else</span></div>
+                <div class="score-level"><span class="score-pts">10–15 pts</span><span class="score-desc">Some analytics or research referenced</span></div>
+                <div class="score-level"><span class="score-pts">20 pts</span><span class="score-desc">Analytics + user research + comparables + prior attempts all covered</span></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
       </div>
 
-      <div class="accordion" id="dim-2">
-        <button type="button" class="accordion-header" onclick="toggleDim('dim-2')"><span class="chev" aria-hidden="true"></span><span><strong>02 — User specificity</strong> <span style="font-weight:400;color:var(--text-3)">0–20 pts</span></span></button>
-        <div class="accordion-body"><div class="accordion-inner">
-          <h4>What's needed</h4>
-          <ul>
-            <li>Segment (first-time / returning / platform / market)</li>
-            <li>Journey context (where they come from and go next)</li>
-            <li>State of mind (rushed / uncertain / high-stakes)</li>
-            <li>Real user language, verbatim</li>
-          </ul>
-          <h4>Example</h4>
-          <div class="compare-grid">
-            <div class="compare-card compare-weak">
-              <div class="compare-label">✕ Weak</div>
-              <p class="compare-quote">"Mobile users who haven't messaged a host yet."</p>
-              <p class="compare-reason">Too generic — no journey, no emotional state.</p>
-            </div>
-            <div class="compare-card compare-strong">
-              <div class="compare-label">✓ Strong</div>
-              <p class="compare-quote">"First-time guests booking their second stay, arriving from email re-engagement. They're anxious about choosing wrong — 'What if it's not what the photos show?' (Support ticket theme, 847 instances Q3)."</p>
-              <p class="compare-reason">Segment + journey + emotional state + real quote.</p>
-            </div>
-          </div>
-          <h4>How to score it</h4>
-          <div class="score-levels">
-            <div class="score-level"><span class="score-pts">0 pts</span><span class="score-desc">No user defined</span></div>
-            <div class="score-level"><span class="score-pts">5 pts</span><span class="score-desc">Demographic only, no journey or emotional context</span></div>
-            <div class="score-level"><span class="score-pts">10–15 pts</span><span class="score-desc">Segment named with partial journey context</span></div>
-            <div class="score-level"><span class="score-pts">20 pts</span><span class="score-desc">Segment + journey + emotional state + real user quotes</span></div>
-          </div>
-        </div></div>
-      </div>
-
-      <div class="accordion" id="dim-3">
-        <button type="button" class="accordion-header" onclick="toggleDim('dim-3')"><span class="chev" aria-hidden="true"></span><span><strong>03 — Success definition</strong> <span style="font-weight:400;color:var(--text-3)">0–20 pts</span></span></button>
-        <div class="accordion-body"><div class="accordion-inner">
-          <h4>What's needed</h4>
-          <ul>
-            <li>At least one quantified metric with baseline and target</li>
-            <li>User stories in "As a / I want / So that" format</li>
-            <li>Acceptance criteria (specific and testable)</li>
-            <li>Link to a product goal or OKR</li>
-            <li>How it will be measured post-launch</li>
-          </ul>
-          <h4>Example</h4>
-          <div class="compare-grid">
-            <div class="compare-card compare-weak">
-              <div class="compare-label">✕ Weak</div>
-              <p class="compare-quote">"We want users to engage more with the messaging feature."</p>
-              <p class="compare-reason">Unmeasurable — no baseline, no target.</p>
-            </div>
-            <div class="compare-card compare-strong">
-              <div class="compare-label">✓ Strong</div>
-              <p class="compare-quote">"Return-message rate within 24 hours from 23% → 40%. Measured in the re-engagement cohort. Success also includes guest satisfaction score on messaging &gt;4.2/5."</p>
-              <p class="compare-reason">Metric, baseline, target, and measurement method.</p>
-            </div>
-          </div>
-          <h4>How to score it</h4>
-          <div class="score-levels">
-            <div class="score-level"><span class="score-pts">0 pts</span><span class="score-desc">No success metric of any kind</span></div>
-            <div class="score-level"><span class="score-pts">5 pts</span><span class="score-desc">Business metric only (revenue/conversion) with no user outcome</span></div>
-            <div class="score-level"><span class="score-pts">10–15 pts</span><span class="score-desc">User stories exist but no quantifiable measurement</span></div>
-            <div class="score-level"><span class="score-pts">20 pts</span><span class="score-desc">Goal + Signal + Metric defined; both baseline and target present</span></div>
-          </div>
-        </div></div>
-      </div>
-
-      <div class="accordion" id="dim-4">
-        <button type="button" class="accordion-header" onclick="toggleDim('dim-4')"><span class="chev" aria-hidden="true"></span><span><strong>04 — Scope &amp; constraints</strong> <span style="font-weight:400;color:var(--text-3)">0–20 pts</span></span></button>
-        <div class="accordion-body"><div class="accordion-inner">
-          <h4>What's needed</h4>
-          <ul>
-            <li>Explicit "out of scope this sprint" list</li>
-            <li>Technical constraints (platform / API / data model)</li>
-            <li>Business constraints (legal / compliance / brand)</li>
-            <li>Timeline or appetite</li>
-            <li>Open questions that don't yet have answers</li>
-          </ul>
-          <h4>Example</h4>
-          <div class="compare-grid">
-            <div class="compare-card compare-weak">
-              <div class="compare-label">✕ Weak</div>
-              <p class="compare-quote">"Build this for mobile. Keep it simple."</p>
-              <p class="compare-reason">No explicit constraints. "Simple" is subjective.</p>
-            </div>
-            <div class="compare-card compare-strong">
-              <div class="compare-label">✓ Strong</div>
-              <p class="compare-quote">"iOS and Android only. Android push notification API limits to one notification per session. Out of scope: email digest, host-side notification settings (next sprint). Deadline: must be QA-ready by March 14."</p>
-              <p class="compare-reason">Platform, API limit, explicit out-of-scope, deadline.</p>
-            </div>
-          </div>
-          <h4>How to score it</h4>
-          <div class="score-levels">
-            <div class="score-level"><span class="score-pts">0 pts</span><span class="score-desc">No constraints mentioned at all</span></div>
-            <div class="score-level"><span class="score-pts">5 pts</span><span class="score-desc">Vague constraints ("keep it simple"), no out-of-scope list</span></div>
-            <div class="score-level"><span class="score-pts">10–15 pts</span><span class="score-desc">Some technical constraints named; out-of-scope only implicit</span></div>
-            <div class="score-level"><span class="score-pts">20 pts</span><span class="score-desc">Full constraints, explicit out-of-scope list, open questions documented</span></div>
-          </div>
-        </div></div>
-      </div>
-
-      <div class="accordion" id="dim-5">
-        <button type="button" class="accordion-header" onclick="toggleDim('dim-5')"><span class="chev" aria-hidden="true"></span><span><strong>05 — Context richness</strong> <span style="font-weight:400;color:var(--text-3)">0–20 pts</span></span></button>
-        <div class="accordion-body"><div class="accordion-inner">
-          <h4>What's needed</h4>
-          <ul>
-            <li>Analytics on current behaviour with specific metrics</li>
-            <li>User research (link or 1-sentence summary)</li>
-            <li>Comparable experiences (2–3 examples)</li>
-            <li>Prior attempts and why they didn't work</li>
-          </ul>
-          <h4>Example</h4>
-          <div class="compare-grid">
-            <div class="compare-card compare-weak">
-              <div class="compare-label">✕ Weak</div>
-              <p class="compare-quote">"We've had complaints about search."</p>
-              <p class="compare-reason">No data, no research, no prior context.</p>
-            </div>
-            <div class="compare-card compare-strong">
-              <div class="compare-label">✓ Strong</div>
-              <p class="compare-quote">"Search exit rate: 67%. Competitor analysis: Airbnb uses progressive filter reveal, Booking.com uses sticky filter bar. We tried a modal filter in 2022 — users missed it (heatmaps in Figma). Latest usability study: users want to filter but don't see the option."</p>
-              <p class="compare-reason">Analytics, comparables, prior attempt, and research all covered.</p>
-            </div>
-          </div>
-          <h4>How to score it</h4>
-          <div class="score-levels">
-            <div class="score-level"><span class="score-pts">0 pts</span><span class="score-desc">No context provided</span></div>
-            <div class="score-level"><span class="score-pts">5 pts</span><span class="score-desc">One metric mentioned, nothing else</span></div>
-            <div class="score-level"><span class="score-pts">10–15 pts</span><span class="score-desc">Some analytics or research referenced</span></div>
-            <div class="score-level"><span class="score-pts">20 pts</span><span class="score-desc">Analytics + user research + comparables + prior attempts all covered</span></div>
-          </div>
-        </div></div>
+      <div class="scorer-result" id="scorer-result">
+        <div class="scorer-total" id="scorer-total">0</div>
+        <div class="scorer-right">
+          <p class="scorer-band" id="scorer-band"></p>
+          <p class="scorer-note" id="scorer-note"></p>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="resetScorer()">Reset</button>
       </div>
 
       <h2 class="section-title">Brief template — copy and use</h2>
@@ -1703,17 +1815,23 @@ Success metric: [What will be measured and by how much, e.g. "booking completion
       if (txt) txt.textContent = count + ' of 5 scored';
     }
 
+    function toggleDimAcc(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle('open');
+    }
+
     function setScore(dimIdx, points, btn) {
       scorerState[dimIdx] = points;
-      var row = btn.closest('.dim-row');
-      if (row) {
-        row.querySelectorAll('.lvl-btn').forEach(function (b) { b.classList.remove('selected'); });
+      var section = btn.closest('.level-btns');
+      if (section) {
+        section.querySelectorAll('.lvl-btn').forEach(function (b) { b.classList.remove('selected'); });
       }
       btn.classList.add('selected');
-      var dv = document.getElementById('dim-val-' + dimIdx);
-      if (dv) {
-        dv.textContent = points + ' pts';
-        dv.className = 'dim-val has-score';
+      var chip = document.getElementById('dim-chip-' + dimIdx);
+      if (chip) {
+        chip.textContent = points + ' pts';
+        chip.classList.add('has-score');
       }
       var res = document.getElementById('scorer-result');
       if (res) res.classList.add('visible');
@@ -1754,10 +1872,10 @@ Success metric: [What will be measured and by how much, e.g. "booking completion
 
     function resetScorer() {
       scorerState = [null, null, null, null, null];
-      document.querySelectorAll('.dim-row .lvl-btn').forEach(function (b) { b.classList.remove('selected'); });
+      document.querySelectorAll('.level-btns .lvl-btn').forEach(function (b) { b.classList.remove('selected'); });
       for (var i = 0; i < 5; i++) {
-        var dv = document.getElementById('dim-val-' + i);
-        if (dv) { dv.textContent = '—'; dv.className = 'dim-val'; }
+        var chip = document.getElementById('dim-chip-' + i);
+        if (chip) { chip.textContent = '—'; chip.classList.remove('has-score'); }
       }
       var res = document.getElementById('scorer-result');
       if (res) res.className = 'scorer-result';
