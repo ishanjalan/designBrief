@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Design Brief Field Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=Plus+Jakarta+Sans:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f7f3; --surface: #ffffff; --surface2: #f1f0ea;
+      --surface3: #e9e8e0; --border: rgba(0,0,0,0.08); --border-mid: rgba(0,0,0,0.12);
+      --border-strong: rgba(0,0,0,0.18);
+      --text: #18181b; --text-2: #52524e; --text-3: #8e8d86;
+      --ink: #1e1b4b; --ink-mid: #3730a3; --ink-light: #e0e7ff; --ink-pale: #f0f0ff;
+      --teal: #0d9488; --teal-light: #ccfbf1; --teal-dark: #134e4a;
+      --amber: #d97706; --amber-light: #fef3c7; --amber-dark: #451a03;
+      --red: #dc2626; --red-light: #fee2e2;
+      --green: #16a34a; --green-light: #dcfce7; --green-dark: #14532d;
+      --radius: 8px; --radius-lg: 12px; --radius-xl: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "DM Sans", system-ui, sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    a { color: var(--ink-mid); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Nav ── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 0 1.25rem;
+      background: rgba(248,247,243,0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      height: 56px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+      text-decoration: none;
+      color: inherit;
+      flex-shrink: 0;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-mark {
+      width: 34px; height: 34px;
+      background: var(--text);
+      border-radius: var(--radius);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-mark svg { width: 17px; height: 17px; display: block; }
+    .brand-text {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-links {
+      display: flex;
+      gap: 0.25rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      flex-shrink: 0;
+      padding: 0.4rem 0.7rem;
+      font-weight: 500;
+      font-size: 0.875rem;
+      color: var(--text-2);
+      border-radius: var(--radius);
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover { color: var(--ink); background: var(--surface2); text-decoration: none; }
+    .nav-links a.active {
+      color: var(--ink);
+      background: var(--ink-pale);
+      font-weight: 600;
+    }
+
+    /* ── Layout ── */
+    .wrap { max-width: 900px; margin: 0 auto; padding: 0 1.25rem 4rem; }
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ── Typography ── */
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin: 0 0 0.5rem;
+    }
+    .section-head {
+      padding: 2.5rem 0 2rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.25rem;
+    }
+    .section-head h1 { margin: 0 0 0.65rem; font-size: clamp(1.75rem, 4vw, 2.25rem); line-height: 1.15; }
+    .section-head p { margin: 0; color: var(--text-2); max-width: 66ch; font-size: 1rem; line-height: 1.65; }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 3rem 0 2.25rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.25rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5.5vw, 3rem);
+      line-height: 1.1;
+      margin: 0 0 1.1rem;
+      letter-spacing: -0.03em;
+    }
+    .hero h1 em { font-style: italic; color: var(--ink-mid); }
+    .hero > p { color: var(--text-2); max-width: 60ch; margin: 0 0 1.75rem; font-size: 1.05rem; line-height: 1.65; }
+    .what-now { margin-top: 2rem; }
+    .what-now .eyebrow { margin-bottom: 0.6rem; }
+
+    /* ── Buttons ── */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.65rem 1.1rem;
+      border-radius: var(--radius-lg);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid var(--border-mid);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s, box-shadow 0.18s, color 0.18s;
+      text-decoration: none;
+    }
+    .btn:hover { border-color: var(--border-strong); box-shadow: 0 4px 14px rgba(0,0,0,0.07); text-decoration: none; }
+    .btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn-primary:hover { background: var(--ink-mid); border-color: var(--ink-mid); color: #fff; }
+    .btn-secondary { background: var(--surface2); }
+    .btn-secondary:hover { background: var(--surface3); }
+
+    /* ── Chips ── */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .chip {
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      background: var(--surface);
+      border: 1px solid var(--border-mid);
+      color: var(--text-2);
+      text-decoration: none;
+      transition: background 0.18s, border-color 0.18s, color 0.18s;
+    }
+    .chip:hover { background: var(--ink-pale); border-color: var(--ink-light); color: var(--ink); text-decoration: none; }
+
+    /* ── Home nav cards ── */
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .nav-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-xl);
+      padding: 1.35rem;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+    }
+    .nav-card:hover { box-shadow: 0 12px 32px rgba(0,0,0,0.09); transform: translateY(-2px); text-decoration: none; }
+    .nav-card .icon { font-size: 1.6rem; margin-bottom: 0.65rem; }
+    .nav-card .sec { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; margin-bottom: 0.3rem; }
+    .nav-card h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+    .nav-card p { margin: 0; font-size: 0.875rem; color: var(--text-2); line-height: 1.5; flex: 1; }
+    .nav-card-cta {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-3);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: color 0.18s;
+    }
+    .nav-card:hover .nav-card-cta { color: var(--ink-mid); }
+    .nav-card.cream-indigo { background: linear-gradient(140deg, var(--surface2) 0%, var(--ink-pale) 100%); border-color: var(--ink-light); }
+    .nav-card.amber-cream { background: linear-gradient(140deg, var(--amber-light) 0%, var(--surface) 100%); border-color: rgba(217,119,6,0.22); }
+    .nav-card.teal-cream { background: linear-gradient(140deg, var(--teal-light) 0%, var(--surface) 100%); border-color: rgba(13,148,136,0.22); }
+
+    /* ── Callouts ── */
+    .callout { border-radius: var(--radius-lg); padding: 0.9rem 1.1rem; margin: 1.25rem 0; font-size: 0.93rem; line-height: 1.55; }
+    .callout-tip { background: var(--ink-pale); border: 1px solid var(--ink-light); color: var(--ink); }
+    .callout-info { background: var(--teal-light); border: 1px solid rgba(13,148,136,0.25); color: var(--teal-dark); }
+    .callout-warn { background: var(--amber-light); border: 1px solid rgba(217,119,6,0.35); color: var(--amber-dark); }
+
+    /* ── Playbook score routing ── */
+    .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 1.25rem 0; }
+    @media (max-width: 640px) { .score-grid { grid-template-columns: 1fr; } }
+    .routing-card { border-radius: var(--radius-lg); padding: 1rem 1.1rem; border: 1px solid var(--border); font-size: 0.875rem; line-height: 1.55; }
+    .routing-card .r-score { display: block; font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 1rem; margin-bottom: 0.4rem; }
+    .routing-card.r-red { background: var(--red-light); border-color: rgba(220,38,38,0.22); }
+    .routing-card.r-red .r-score { color: var(--red); }
+    .routing-card.r-amber { background: var(--amber-light); border-color: rgba(217,119,6,0.28); }
+    .routing-card.r-amber .r-score { color: var(--amber-dark); }
+    .routing-card.r-green { background: var(--green-light); border-color: rgba(22,163,74,0.22); }
+    .routing-card.r-green .r-score { color: var(--green-dark); }
+
+    /* ── Chevron (SVG via background) ── */
+    .chev {
+      width: 1rem;
+      height: 1rem;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.5 6L8 10.5 12.5 6' stroke='%238e8d86' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      margin-top: 0.15rem;
+    }
+
+    /* ── Dimension accordions ── */
+    .accordion {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 0.5rem;
+      background: var(--surface);
+      overflow: hidden;
+      border-left: 3px solid var(--border-strong);
+      transition: border-left-color 0.2s;
+    }
+    .accordion.open { border-left-color: var(--ink-mid); }
+    .accordion.open .chev { transform: rotate(180deg); }
+    /* Push-back severity variants */
+    .accordion.sev-stop { border-left-color: rgba(220,38,38,0.4); }
+    .accordion.sev-stop.open { border-left-color: var(--red); }
+    .accordion.sev-caution { border-left-color: rgba(217,119,6,0.4); }
+    .accordion.sev-caution.open { border-left-color: var(--amber); }
+    .accordion-header {
+      width: 100%;
+      text-align: left;
+      padding: 0.9rem 1rem;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      transition: background 0.15s;
+    }
+    .accordion-header:hover { background: var(--surface2); }
+    .accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+    .accordion.open .accordion-body { max-height: 3200px; }
+    .accordion-inner { padding: 0.25rem 1rem 1.1rem 2.35rem; color: var(--text-2); font-size: 0.915rem; line-height: 1.6; }
+    .accordion-inner h4 { margin: 0.85rem 0 0.4rem; color: var(--text); font-size: 0.93rem; }
+    .accordion-inner ul { margin: 0.35rem 0 0.5rem; padding-left: 1.15rem; }
+    .accordion-inner li { margin-bottom: 0.2rem; }
+
+    /* ── Compare grid ── */
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 0.85rem 0; }
+    @media (max-width: 600px) { .compare-grid { grid-template-columns: 1fr; } }
+    .compare-card { border-radius: var(--radius); padding: 0.8rem; font-size: 0.875rem; }
+    .compare-weak { border: 1px solid rgba(220,38,38,0.3); background: #fff5f5; }
+    .compare-strong { border: 1px solid rgba(22,163,74,0.3); background: #f0fdf4; }
+    .compare-label { font-weight: 700; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem; }
+    .compare-weak .compare-label { color: var(--red); }
+    .compare-strong .compare-label { color: var(--green-dark); }
+    .compare-quote { font-style: italic; color: var(--text); margin: 0 0 0.4rem; line-height: 1.5; }
+    .compare-reason { margin: 0; font-size: 0.82rem; color: var(--text-2); }
+    .score-levels { margin-top: 0.6rem; display: flex; flex-direction: column; gap: 0.3rem; }
+    .score-level { display: grid; grid-template-columns: 5rem 1fr; gap: 0.5rem; font-size: 0.84rem; align-items: baseline; }
+    .score-pts { font-weight: 700; color: var(--text); }
+    .score-desc { color: var(--text-2); }
+
+    /* ── Playbook step accordions ── */
+    .step-acc {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 0.5rem;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .step-header {
+      width: 100%;
+      text-align: left;
+      padding: 1rem 1rem 1rem 0.85rem;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      font: inherit;
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      gap: 0.85rem;
+      align-items: start;
+      transition: background 0.15s;
+    }
+    .step-header:hover { background: var(--surface2); }
+    .step-num {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 1.6rem;
+      line-height: 1.1;
+      color: rgba(30,27,75,0.18);
+      user-select: none;
+    }
+    .step-meta h3 { margin: 0; font-size: 1rem; color: var(--text); line-height: 1.3; }
+    .step-meta .sum { margin: 0.3rem 0 0; font-size: 0.875rem; color: var(--text-2); line-height: 1.5; }
+    .step-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.25rem 0.5rem;
+      border-radius: 999px;
+      background: var(--surface3);
+      color: var(--text-2);
+      white-space: nowrap;
+      margin-top: 0.15rem;
+    }
+    .step-body { max-height: 0; overflow: hidden; transition: max-height 0.5s ease; }
+    .step-acc.step-active .step-body { max-height: 6000px; }
+    .step-acc.step-active .chev { transform: rotate(180deg); }
+    .step-inner {
+      padding: 1.1rem 1.25rem 1.35rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.915rem;
+      color: var(--text-2);
+      line-height: 1.65;
+    }
+    .step-inner p { margin: 0 0 0.75rem; }
+    .step-inner p:last-child { margin-bottom: 0; }
+    .step-inner ul { margin: 0.25rem 0 0.75rem; padding-left: 1.2rem; }
+    .step-inner li { margin-bottom: 0.3rem; }
+
+    /* ── Skip notes ── */
+    .skip-note {
+      margin-top: 1.1rem;
+      padding: 0.7rem 0.9rem;
+      border-left: 3px solid var(--ink-light);
+      background: var(--ink-pale);
+      color: var(--text-2);
+      font-size: 0.875rem;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      line-height: 1.55;
+    }
+
+    /* ── Formula / example boxes ── */
+    .formula-box, .example-box {
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      margin: 0.75rem 0;
+      line-height: 1.6;
+    }
+    .example-box { background: var(--surface); font-style: italic; border-left: 3px solid var(--ink-mid); }
+
+    /* ── Framework cross-link chips ── */
+    .fw-link-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.85rem; }
+    .fw-chip {
+      display: inline-block;
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--ink-pale);
+      color: var(--ink);
+      border: 1px solid var(--ink-light);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .fw-chip:hover { background: var(--ink-light); text-decoration: none; }
+    .fw-chip:focus-visible { outline: 2px solid var(--ink-mid); outline-offset: 2px; }
+
+    /* ── Research decision table ── */
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; margin: 1rem 0; }
+    table.data-table th, table.data-table td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.data-table th { background: var(--surface2); font-weight: 600; font-size: 0.82rem; }
+    table.data-table tr:nth-child(even) td { background: rgba(0,0,0,0.015); }
+    .res-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+    .res-no { background: var(--green-light); color: var(--green-dark); }
+    .res-maybe { background: var(--amber-light); color: #92400e; }
+    .res-yes { background: var(--red-light); color: #991b1b; }
+
+    /* ── PM coaching two-col ── */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+    @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+    .tier-card { border-radius: var(--radius-lg); padding: 1.1rem; border: 1px solid var(--border); }
+    .tier-do { background: var(--green-light); border-color: rgba(22,163,74,0.22); }
+    .tier-avoid { background: var(--amber-light); border-color: rgba(217,119,6,0.22); }
+    .tier-card h4 { margin: 0 0 0.75rem; font-size: 0.93rem; }
+    .tier-card ol { margin: 0; padding-left: 1.1rem; color: var(--text-2); font-size: 0.875rem; }
+    .tier-card li { margin: 0.5rem 0; line-height: 1.55; }
+
+    /* ── Brief scorer ── */
+    .scorer {
+      border: 1px solid var(--border-mid);
+      border-radius: var(--radius-xl);
+      padding: 1.35rem;
+      background: var(--surface);
+      margin: 1.75rem 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .scorer-intro { margin: 0 0 0.75rem; color: var(--text-2); font-size: 0.93rem; line-height: 1.6; }
+    .scorer-progress {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .prog-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--surface3);
+      border: 1.5px solid var(--border-strong);
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+      flex-shrink: 0;
+    }
+    .prog-dot.filled { background: var(--ink-mid); border-color: var(--ink-mid); transform: scale(1.25); }
+    .prog-text {
+      font-size: 0.8rem;
+      color: var(--text-3);
+      margin-left: 0.35rem;
+      font-weight: 500;
+    }
+    .dim-row {
+      display: grid;
+      grid-template-columns: 2rem 1fr;
+      gap: 0.25rem 0.85rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+    .dim-row:last-of-type { border-bottom: none; }
+    .dim-num {
+      font-weight: 800;
+      color: var(--text-3);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.8rem;
+      padding-top: 0.2rem;
+    }
+    .dim-title { font-weight: 700; color: var(--text); margin: 0 0 0.2rem; font-size: 0.95rem; }
+    .dim-hint { margin: 0; font-size: 0.84rem; color: var(--text-2); line-height: 1.45; }
+    .level-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.6rem; }
+    .lvl-btn {
+      padding: 0.3rem 0.55rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-mid);
+      background: var(--surface2);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .lvl-btn:hover { border-color: var(--ink-light); background: var(--ink-pale); }
+    .lvl-btn.selected { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .dim-val {
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--text-3);
+      margin-top: 0.5rem;
+      min-height: 1.15rem;
+      transition: color 0.2s;
+    }
+    .dim-val.has-score { color: var(--ink-mid); }
+    .scorer-result {
+      display: none;
+      margin-top: 1.25rem;
+      padding: 1.1rem 1.25rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-mid);
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+      justify-content: space-between;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .scorer-result.visible { display: flex; }
+    .scorer-total { font-size: 2.75rem; font-weight: 800; font-family: "Plus Jakarta Sans", sans-serif; line-height: 1; }
+    .scorer-right { flex: 1; min-width: 180px; }
+    .scorer-band { font-weight: 700; font-size: 0.95rem; margin: 0 0 0.25rem; }
+    .scorer-note { font-size: 0.83rem; color: var(--text-2); margin: 0; }
+    /* Band color states applied to container */
+    .scorer-result.band-blocked { background: var(--red-light); border-color: rgba(220,38,38,0.25); }
+    .scorer-result.band-blocked .scorer-total { color: var(--red); }
+    .scorer-result.band-blocked .scorer-band { color: #991b1b; }
+    .scorer-result.band-risk { background: var(--amber-light); border-color: rgba(217,119,6,0.28); }
+    .scorer-result.band-risk .scorer-total { color: var(--amber-dark); }
+    .scorer-result.band-risk .scorer-band { color: var(--amber-dark); }
+    .scorer-result.band-work { background: #fef9c3; border-color: rgba(161,98,7,0.25); }
+    .scorer-result.band-work .scorer-total { color: #a16207; }
+    .scorer-result.band-work .scorer-band { color: #92400e; }
+    .scorer-result.band-good { background: var(--green-light); border-color: rgba(22,163,74,0.25); }
+    .scorer-result.band-good .scorer-total { color: var(--green-dark); }
+    .scorer-result.band-good .scorer-band { color: var(--green-dark); }
+    .scorer-result.band-excel { background: var(--ink-pale); border-color: rgba(30,27,75,0.2); }
+    .scorer-result.band-excel .scorer-total { color: var(--ink-mid); }
+    .scorer-result.band-excel .scorer-band { color: var(--ink); }
+
+    /* ── Combined dimension accordions ── */
+    .dim-accs { margin: 0.25rem 0; }
+    .dim-acc {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 0.5rem;
+      background: var(--surface);
+      overflow: hidden;
+      border-left: 3px solid var(--border-strong);
+      transition: border-left-color 0.2s, box-shadow 0.2s;
+    }
+    .dim-acc.open { border-left-color: var(--ink-mid); }
+    .dim-acc-header {
+      width: 100%;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+      display: grid;
+      grid-template-columns: 1.75rem 1fr auto auto;
+      gap: 0.5rem 0.85rem;
+      align-items: center;
+      transition: background 0.15s;
+    }
+    .dim-acc-header:hover { background: var(--surface2); }
+    .dim-acc-num {
+      font-weight: 800;
+      color: var(--text-3);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+    .dim-acc-label { text-align: left; min-width: 0; }
+    .dim-acc-name { font-weight: 700; color: var(--text); font-size: 0.95rem; display: block; line-height: 1.3; }
+    .dim-acc-hint { font-size: 0.8rem; color: var(--text-3); display: block; margin-top: 0.15rem; }
+    .dim-score-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      background: var(--surface3);
+      color: var(--text-3);
+      white-space: nowrap;
+      border: 1px solid var(--border-mid);
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      flex-shrink: 0;
+    }
+    .dim-score-chip.has-score { background: var(--ink-pale); color: var(--ink-mid); border-color: var(--ink-light); }
+    .dim-acc-body { max-height: 0; overflow: hidden; transition: max-height 0.45s ease; }
+    .dim-acc.open .dim-acc-body { max-height: 3200px; }
+    .dim-acc.open .chev { transform: rotate(180deg); }
+    .dim-acc-inner {
+      padding: 1rem 1.1rem 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text-2);
+      line-height: 1.6;
+    }
+    .dim-acc-inner h4 {
+      margin: 1rem 0 0.4rem;
+      color: var(--text-3);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+    }
+    .dim-acc-inner h4:first-child { margin-top: 0; }
+    .dim-acc-inner ul { margin: 0.3rem 0 0.5rem; padding-left: 1.15rem; }
+    .dim-acc-inner li { margin-bottom: 0.25rem; }
+    .dim-score-section {
+      margin-top: 1.1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .dim-score-section h4 { margin-top: 0; }
+    .scoring-ref {
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px dashed var(--border-mid);
+    }
+    .scoring-ref h4 { margin-top: 0; }
+
+    /* ── Brief template ── */
+    .pre-wrap { position: relative; margin: 1rem 0; }
+    .pre-wrap pre {
+      margin: 0;
+      padding: 2.75rem 1.1rem 1.1rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      font-size: 0.77rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.6rem;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.73rem;
+      font-weight: 600;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-mid);
+      background: var(--surface);
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+    .copy-btn:hover { background: var(--surface3); }
+    .copy-btn.copied { background: var(--green-light); border-color: rgba(22,163,74,0.4); color: var(--green-dark); }
+
+    /* ── Framework situation chips ── */
+    .sit-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.75rem 0; }
+    .sit-chip {
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-mid);
+      background: var(--surface2);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-2);
+      font-family: inherit;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .sit-chip:hover { border-color: var(--ink-light); color: var(--ink); background: var(--ink-pale); }
+    .sit-chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    /* ── Recommendation panel ── */
+    .rec-panel {
+      display: none;
+      margin: 0.75rem 0 1.5rem;
+      padding: 1rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .rec-panel.visible { display: block; }
+    .rec-panel > .eyebrow { margin-bottom: 0.65rem; }
+    .rec-items { display: flex; flex-direction: column; gap: 0.4rem; }
+    .rec-item {
+      display: block;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius);
+      margin-bottom: 0.4rem;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      text-decoration: none;
+      color: inherit;
+      transition: box-shadow 0.15s, background 0.15s;
+    }
+    .rec-item:last-child { margin-bottom: 0; }
+    .rec-item:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.06); background: var(--surface3); text-decoration: none; }
+    .rec-item.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .rec-item.primary:hover { background: var(--ink-mid); }
+    .rec-item.primary .why { color: rgba(224,231,255,0.85); }
+    .rec-name { font-weight: 700; font-size: 0.9rem; }
+    .rec-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; opacity: 0.75; margin-bottom: 0.15rem; }
+    .why { font-size: 0.82rem; margin: 0.2rem 0 0; }
+
+    /* ── Framework card grid (2-col on desktop) ── */
+    .fw-grid { display: grid; gap: 0.65rem; }
+    @media (min-width: 700px) { .fw-grid { grid-template-columns: 1fr 1fr; } }
+    .fw-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      overflow: hidden;
+      transition: box-shadow 0.18s;
+    }
+    .fw-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.06); }
+    .fw-card.sit-hidden { display: none; }
+    .fw-card.fw-highlight { outline: 2px solid var(--ink-mid); outline-offset: 2px; }
+    .fw-head {
+      width: 100%;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem;
+      align-items: start;
+      font: inherit;
+      transition: background 0.15s;
+    }
+    .fw-head:hover { background: var(--surface2); }
+    .fw-title-row { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; margin-bottom: 0.3rem; }
+    .fw-name { font-weight: 800; font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.97rem; margin: 0 0 0.2rem; color: var(--text); }
+    .fw-tagline { margin: 0; font-size: 0.84rem; color: var(--text-2); line-height: 1.45; }
+    .badge { font-size: 0.63rem; font-weight: 700; padding: 0.18rem 0.4rem; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .badge-discovery { background: var(--teal-light); color: var(--teal-dark); }
+    .badge-definition { background: var(--ink-pale); color: var(--ink); }
+    .badge-ideation { background: #ede9fe; color: #5b21b6; }
+    .badge-prioritization { background: var(--amber-light); color: var(--amber-dark); }
+    .badge-measurement { background: var(--green-light); color: var(--green-dark); }
+    .badge-playbook { background: var(--surface3); color: var(--text-2); font-size: 0.6rem; }
+    .fw-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+    .fw-card.open .fw-body { max-height: 4000px; }
+    .fw-card.open .chev { transform: rotate(180deg); }
+    .fw-inner { padding: 0 1rem 1rem; font-size: 0.885rem; color: var(--text-2); border-top: 1px solid var(--border); line-height: 1.65; }
+    .fw-inner p { margin: 0.65rem 0 0; }
+    .fw-inner p:first-child { margin-top: 0.75rem; }
+
+    /* ── Count bar ── */
+    .count-bar { font-size: 0.83rem; color: var(--text-3); margin: 0.5rem 0 0.85rem; }
+
+    /* ── Gap hunt questions ── */
+    .gap-q { margin: 0.7rem 0; padding: 0.6rem 0.85rem; background: var(--surface2); border-radius: var(--radius); border-left: 3px solid var(--border-strong); }
+    .gap-q strong { display: block; color: var(--text); font-size: 0.875rem; margin-bottom: 0.2rem; }
+    .gap-q em { font-size: 0.84rem; color: var(--text-2); font-style: normal; }
+
+    /* ── Section titles ── */
+    h2.section-title { margin: 2.5rem 0 0.6rem; font-size: 1.3rem; color: var(--text); }
+    h2.section-title + p { margin-top: 0; }
+    h3.sub-title { margin: 1.5rem 0 0.5rem; font-size: 1rem; }
+
+    /* ── Footer ── */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface2);
+      margin-top: 4rem;
+    }
+    .site-footer-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .footer-brand { font-weight: 700; font-size: 0.875rem; color: var(--text-2); }
+    .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .footer-links a { font-size: 0.82rem; color: var(--text-3); font-weight: 500; }
+    .footer-links a:hover { color: var(--text-2); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M7 3h10v18l-5-3.5L7 21V3z" fill="#fff"/>
+          </svg>
+        </span>
+        <span class="brand-text">Design Brief Field Guide</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#anatomy" data-nav="anatomy">Anatomy &amp; Score</a>
+        <a href="#playbook" data-nav="playbook">Playbook</a>
+        <a href="#frameworks" data-nav="frameworks">Frameworks</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HOME -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <p class="eyebrow">For UI/UX &amp; Product Designers</p>
+        <h1>Turn any brief into <em>great design.</em></h1>
+        <p>A practical field guide in two parts: what makes a design brief or PRD genuinely useful, and how a designer should take any brief they're handed — good, bad, or half-finished — and move forward with confidence.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#anatomy">Start: What makes a great brief →</a>
+          <a class="btn btn-secondary" href="#playbook">Jump to the Designer Playbook</a>
+        </div>
+        <div class="what-now">
+          <p class="eyebrow">What do you need right now?</p>
+          <div class="chip-row">
+            <a class="chip" href="#anatomy">Score a brief I just received</a>
+            <a class="chip" href="#playbook">Work through a new brief</a>
+            <a class="chip" href="#playbook">Push back on a weak brief</a>
+            <a class="chip" href="#frameworks">Find the right framework</a>
+            <a class="chip" href="#anatomy">Copy the brief template</a>
+            <a class="chip" href="#playbook">Prep for a PM alignment</a>
+          </div>
+        </div>
+      </div>
+      <div class="card-grid">
+        <a class="nav-card cream-indigo" href="#anatomy">
+          <div class="icon" aria-hidden="true">📐</div>
+          <div class="sec">Section 01</div>
+          <h3>Anatomy &amp; quality score</h3>
+          <p>The 5 dimensions every brief must satisfy — with weak vs strong examples — plus an interactive scorer so you know exactly what to fix before design begins.</p>
+          <div class="nav-card-cta">Open section →</div>
+        </a>
+        <a class="nav-card amber-cream" href="#playbook">
+          <div class="icon" aria-hidden="true">🎯</div>
+          <div class="sec">Section 02</div>
+          <h3>The designer's playbook</h3>
+          <p>Seven lenses for working any brief — plus a push-back guide for 8 common scenarios, a research decision table, and a coach-your-PM cheat sheet.</p>
+          <div class="nav-card-cta">Open section →</div>
+        </a>
+        <a class="nav-card teal-cream" href="#frameworks">
+          <div class="icon" aria-hidden="true">🔧</div>
+          <div class="sec">Section 03</div>
+          <h3>Frameworks reference</h3>
+          <p>13 frameworks — JTBD, HMW, 5 Whys, Kano, HEART, RICE, Shape Up, MoSCoW, and more — with situation chips to find the right one fast.</p>
+          <div class="nav-card-cta">Open section →</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ANATOMY -->
+    <section id="anatomy" class="page">
+      <header class="section-head">
+        <p class="eyebrow">Section 01</p>
+        <h1>Anatomy &amp; quality score</h1>
+        <p>What every design brief must contain — with concrete examples of weak vs strong — and an interactive scorer so you can diagnose any brief and know exactly what to fix before design begins.</p>
+      </header>
+
+      <div class="scorer" id="brief-scorer">
+        <p class="scorer-intro">Score the brief you are reviewing. Click a level for each dimension — your total and quality band update live.</p>
+        <div class="scorer-progress">
+          <div class="prog-dot" id="prog-dot-0"></div>
+          <div class="prog-dot" id="prog-dot-1"></div>
+          <div class="prog-dot" id="prog-dot-2"></div>
+          <div class="prog-dot" id="prog-dot-3"></div>
+          <div class="prog-dot" id="prog-dot-4"></div>
+          <span class="prog-text" id="prog-text">0 of 5 scored</span>
+        </div>
+      </div>
+
+      <div class="dim-accs">
+
+        <div class="dim-acc open" id="da-0">
+          <button type="button" class="dim-acc-header" onclick="toggleDimAcc('da-0')">
+            <span class="dim-acc-num">01</span>
+            <span class="dim-acc-label">
+              <span class="dim-acc-name">Problem clarity</span>
+              <span class="dim-acc-hint">Is the user problem stated, separate from any solution?</span>
+            </span>
+            <span class="dim-score-chip" id="dim-chip-0">—</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="dim-acc-body"><div class="dim-acc-inner">
+            <h4>What's needed</h4>
+            <ul>
+              <li>The user problem — not the solution</li>
+              <li>One paragraph max; JTBD format preferred</li>
+              <li>1–2 verbatim user quotes</li>
+              <li>Current behaviour and why it's a problem</li>
+            </ul>
+            <h4>Example</h4>
+            <div class="compare-grid">
+              <div class="compare-card compare-weak">
+                <div class="compare-label">✕ Weak</div>
+                <p class="compare-quote">"Build a notification badge on the app icon for unread messages."</p>
+                <p class="compare-reason">A solution with no problem stated.</p>
+              </div>
+              <div class="compare-card compare-strong">
+                <div class="compare-label">✓ Strong</div>
+                <p class="compare-quote">"Users with unread messages return at 12% vs 41% for those who get a nudge. They have no signal something is waiting. (Source: re-engagement cohort, Q2)"</p>
+                <p class="compare-reason">Problem in user terms, backed by data.</p>
+              </div>
+            </div>
+            <div class="dim-score-section">
+              <h4>Score this dimension</h4>
+              <div class="level-btns">
+                <button type="button" class="lvl-btn" onclick="setScore(0,0,this)">None (0)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(0,5,this)">Vague (5)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(0,10,this)">Partial (10)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(0,15,this)">Clear (15)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(0,20,this)">Excellent (20)</button>
+              </div>
+            </div>
+            <div class="scoring-ref">
+              <h4>Scoring rubric</h4>
+              <div class="score-levels">
+                <div class="score-level"><span class="score-pts">0 pts</span><span class="score-desc">No problem stated — only a solution or feature request</span></div>
+                <div class="score-level"><span class="score-pts">5 pts</span><span class="score-desc">Vague problem, stated in business terms, no user-level detail</span></div>
+                <div class="score-level"><span class="score-pts">10–15 pts</span><span class="score-desc">Clear user problem without prescribing a solution; may lack data</span></div>
+                <div class="score-level"><span class="score-pts">20 pts</span><span class="score-desc">Problem from user's perspective, backed by data/quotes, clearly separated from solution</span></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="dim-acc" id="da-1">
+          <button type="button" class="dim-acc-header" onclick="toggleDimAcc('da-1')">
+            <span class="dim-acc-num">02</span>
+            <span class="dim-acc-label">
+              <span class="dim-acc-name">User specificity</span>
+              <span class="dim-acc-hint">Is the user segment defined with context and emotional state?</span>
+            </span>
+            <span class="dim-score-chip" id="dim-chip-1">—</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="dim-acc-body"><div class="dim-acc-inner">
+            <h4>What's needed</h4>
+            <ul>
+              <li>Segment (first-time / returning / platform / market)</li>
+              <li>Journey context (where they come from and go next)</li>
+              <li>State of mind (rushed / uncertain / high-stakes)</li>
+              <li>Real user language, verbatim</li>
+            </ul>
+            <h4>Example</h4>
+            <div class="compare-grid">
+              <div class="compare-card compare-weak">
+                <div class="compare-label">✕ Weak</div>
+                <p class="compare-quote">"Mobile users who haven't messaged a host yet."</p>
+                <p class="compare-reason">Too generic — no journey, no emotional state.</p>
+              </div>
+              <div class="compare-card compare-strong">
+                <div class="compare-label">✓ Strong</div>
+                <p class="compare-quote">"First-time guests booking their second stay, arriving from email re-engagement. They're anxious about choosing wrong — 'What if it's not what the photos show?' (Support ticket theme, 847 instances Q3)."</p>
+                <p class="compare-reason">Segment + journey + emotional state + real quote.</p>
+              </div>
+            </div>
+            <div class="dim-score-section">
+              <h4>Score this dimension</h4>
+              <div class="level-btns">
+                <button type="button" class="lvl-btn" onclick="setScore(1,0,this)">Generic (0)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(1,5,this)">Named (5)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(1,10,this)">Partial (10)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(1,15,this)">Good (15)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(1,20,this)">Excellent (20)</button>
+              </div>
+            </div>
+            <div class="scoring-ref">
+              <h4>Scoring rubric</h4>
+              <div class="score-levels">
+                <div class="score-level"><span class="score-pts">0 pts</span><span class="score-desc">No user defined</span></div>
+                <div class="score-level"><span class="score-pts">5 pts</span><span class="score-desc">Demographic only, no journey or emotional context</span></div>
+                <div class="score-level"><span class="score-pts">10–15 pts</span><span class="score-desc">Segment named with partial journey context</span></div>
+                <div class="score-level"><span class="score-pts">20 pts</span><span class="score-desc">Segment + journey + emotional state + real user quotes</span></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="dim-acc" id="da-2">
+          <button type="button" class="dim-acc-header" onclick="toggleDimAcc('da-2')">
+            <span class="dim-acc-num">03</span>
+            <span class="dim-acc-label">
+              <span class="dim-acc-name">Success definition</span>
+              <span class="dim-acc-hint">Is there a measurable outcome defining what "done" looks like?</span>
+            </span>
+            <span class="dim-score-chip" id="dim-chip-2">—</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="dim-acc-body"><div class="dim-acc-inner">
+            <h4>What's needed</h4>
+            <ul>
+              <li>At least one quantified metric with baseline and target</li>
+              <li>User stories in "As a / I want / So that" format</li>
+              <li>Acceptance criteria (specific and testable)</li>
+              <li>Link to a product goal or OKR</li>
+              <li>How it will be measured post-launch</li>
+            </ul>
+            <h4>Example</h4>
+            <div class="compare-grid">
+              <div class="compare-card compare-weak">
+                <div class="compare-label">✕ Weak</div>
+                <p class="compare-quote">"We want users to engage more with the messaging feature."</p>
+                <p class="compare-reason">Unmeasurable — no baseline, no target.</p>
+              </div>
+              <div class="compare-card compare-strong">
+                <div class="compare-label">✓ Strong</div>
+                <p class="compare-quote">"Return-message rate within 24 hours from 23% → 40%. Measured in the re-engagement cohort. Success also includes guest satisfaction score on messaging &gt;4.2/5."</p>
+                <p class="compare-reason">Metric, baseline, target, and measurement method.</p>
+              </div>
+            </div>
+            <div class="dim-score-section">
+              <h4>Score this dimension</h4>
+              <div class="level-btns">
+                <button type="button" class="lvl-btn" onclick="setScore(2,0,this)">None (0)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(2,5,this)">Business (5)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(2,10,this)">Stories (10)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(2,15,this)">Metric (15)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(2,20,this)">Excellent (20)</button>
+              </div>
+            </div>
+            <div class="scoring-ref">
+              <h4>Scoring rubric</h4>
+              <div class="score-levels">
+                <div class="score-level"><span class="score-pts">0 pts</span><span class="score-desc">No success metric of any kind</span></div>
+                <div class="score-level"><span class="score-pts">5 pts</span><span class="score-desc">Business metric only (revenue/conversion) with no user outcome</span></div>
+                <div class="score-level"><span class="score-pts">10–15 pts</span><span class="score-desc">User stories exist but no quantifiable measurement</span></div>
+                <div class="score-level"><span class="score-pts">20 pts</span><span class="score-desc">Goal + Signal + Metric defined; both baseline and target present</span></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="dim-acc" id="da-3">
+          <button type="button" class="dim-acc-header" onclick="toggleDimAcc('da-3')">
+            <span class="dim-acc-num">04</span>
+            <span class="dim-acc-label">
+              <span class="dim-acc-name">Scope &amp; constraints</span>
+              <span class="dim-acc-hint">Are boundaries, constraints, and out-of-scope items explicit?</span>
+            </span>
+            <span class="dim-score-chip" id="dim-chip-3">—</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="dim-acc-body"><div class="dim-acc-inner">
+            <h4>What's needed</h4>
+            <ul>
+              <li>Explicit "out of scope this sprint" list</li>
+              <li>Technical constraints (platform / API / data model)</li>
+              <li>Business constraints (legal / compliance / brand)</li>
+              <li>Timeline or appetite</li>
+              <li>Open questions that don't yet have answers</li>
+            </ul>
+            <h4>Example</h4>
+            <div class="compare-grid">
+              <div class="compare-card compare-weak">
+                <div class="compare-label">✕ Weak</div>
+                <p class="compare-quote">"Build this for mobile. Keep it simple."</p>
+                <p class="compare-reason">No explicit constraints. "Simple" is subjective.</p>
+              </div>
+              <div class="compare-card compare-strong">
+                <div class="compare-label">✓ Strong</div>
+                <p class="compare-quote">"iOS and Android only. Android push notification API limits to one notification per session. Out of scope: email digest, host-side notification settings (next sprint). Deadline: must be QA-ready by March 14."</p>
+                <p class="compare-reason">Platform, API limit, explicit out-of-scope, deadline.</p>
+              </div>
+            </div>
+            <div class="dim-score-section">
+              <h4>Score this dimension</h4>
+              <div class="level-btns">
+                <button type="button" class="lvl-btn" onclick="setScore(3,0,this)">None (0)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(3,5,this)">Vague (5)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(3,10,this)">Partial (10)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(3,15,this)">Clear (15)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(3,20,this)">Excellent (20)</button>
+              </div>
+            </div>
+            <div class="scoring-ref">
+              <h4>Scoring rubric</h4>
+              <div class="score-levels">
+                <div class="score-level"><span class="score-pts">0 pts</span><span class="score-desc">No constraints mentioned at all</span></div>
+                <div class="score-level"><span class="score-pts">5 pts</span><span class="score-desc">Vague constraints ("keep it simple"), no out-of-scope list</span></div>
+                <div class="score-level"><span class="score-pts">10–15 pts</span><span class="score-desc">Some technical constraints named; out-of-scope only implicit</span></div>
+                <div class="score-level"><span class="score-pts">20 pts</span><span class="score-desc">Full constraints, explicit out-of-scope list, open questions documented</span></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="dim-acc" id="da-4">
+          <button type="button" class="dim-acc-header" onclick="toggleDimAcc('da-4')">
+            <span class="dim-acc-num">05</span>
+            <span class="dim-acc-label">
+              <span class="dim-acc-name">Context richness</span>
+              <span class="dim-acc-hint">Is there data, research, or prior context to design from?</span>
+            </span>
+            <span class="dim-score-chip" id="dim-chip-4">—</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="dim-acc-body"><div class="dim-acc-inner">
+            <h4>What's needed</h4>
+            <ul>
+              <li>Analytics on current behaviour with specific metrics</li>
+              <li>User research (link or 1-sentence summary)</li>
+              <li>Comparable experiences (2–3 examples)</li>
+              <li>Prior attempts and why they didn't work</li>
+            </ul>
+            <h4>Example</h4>
+            <div class="compare-grid">
+              <div class="compare-card compare-weak">
+                <div class="compare-label">✕ Weak</div>
+                <p class="compare-quote">"We've had complaints about search."</p>
+                <p class="compare-reason">No data, no research, no prior context.</p>
+              </div>
+              <div class="compare-card compare-strong">
+                <div class="compare-label">✓ Strong</div>
+                <p class="compare-quote">"Search exit rate: 67%. Competitor analysis: Airbnb uses progressive filter reveal, Booking.com uses sticky filter bar. We tried a modal filter in 2022 — users missed it (heatmaps in Figma). Latest usability study: users want to filter but don't see the option."</p>
+                <p class="compare-reason">Analytics, comparables, prior attempt, and research all covered.</p>
+              </div>
+            </div>
+            <div class="dim-score-section">
+              <h4>Score this dimension</h4>
+              <div class="level-btns">
+                <button type="button" class="lvl-btn" onclick="setScore(4,0,this)">None (0)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(4,5,this)">Minimal (5)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(4,10,this)">Some (10)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(4,15,this)">Good (15)</button>
+                <button type="button" class="lvl-btn" onclick="setScore(4,20,this)">Excellent (20)</button>
+              </div>
+            </div>
+            <div class="scoring-ref">
+              <h4>Scoring rubric</h4>
+              <div class="score-levels">
+                <div class="score-level"><span class="score-pts">0 pts</span><span class="score-desc">No context provided</span></div>
+                <div class="score-level"><span class="score-pts">5 pts</span><span class="score-desc">One metric mentioned, nothing else</span></div>
+                <div class="score-level"><span class="score-pts">10–15 pts</span><span class="score-desc">Some analytics or research referenced</span></div>
+                <div class="score-level"><span class="score-pts">20 pts</span><span class="score-desc">Analytics + user research + comparables + prior attempts all covered</span></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+      </div>
+
+      <div class="scorer-result" id="scorer-result">
+        <div class="scorer-total" id="scorer-total">0</div>
+        <div class="scorer-right">
+          <p class="scorer-band" id="scorer-band"></p>
+          <p class="scorer-note" id="scorer-note"></p>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="resetScorer()">Reset</button>
+      </div>
+
+      <h2 class="section-title">Brief template — copy and use</h2>
+      <p style="margin:0 0 1rem;color:var(--text-2);font-size:0.93rem">A minimal, copy-paste template that covers all five dimensions. Fill in what you know; mark unknowns explicitly rather than leaving blanks.</p>
+      <div class="pre-wrap">
+        <button type="button" class="copy-btn" id="copy-template-btn" onclick="copyBriefTemplate()">Copy</button>
+        <pre id="brief-template-text"># DESIGN BRIEF
+
+## Problem statement
+[One paragraph: the user problem, not the solution. Max 5 sentences.]
+We've observed that [user segment] struggles with [situation],
+which results in [measurable impact].
+
+## Job to be done
+When [situation / trigger],
+I want to [motivation / action],
+so I can [desired outcome / progress].
+
+## Who has this problem
+- Segment: [first-time / returning / specific platform or market]
+- Journey context: They arrive from [X] and go to [Y] after
+- State of mind: [rushed / uncertain / high-stakes / celebratory]
+- Real user quote: "[verbatim from research or support tickets]"
+
+## What "done" looks like
+User stories:
+- As a [user], I want to [action], so that [outcome].
+- As a [user], I want to [action], so that [outcome].
+
+Acceptance criteria:
+- [ ] [Specific, testable criterion]
+- [ ] [Specific, testable criterion]
+
+Success metric: [What will be measured and by how much, e.g. "booking completion rate from 34% → 45%"]
+
+## Constraints
+- Technical: [Platform, data model, API limitations]
+- Business: [Legal, compliance, brand requirements]
+- Time / appetite: [Sprint length or deadline]
+
+## Out of scope (this sprint)
+- [Adjacent problem this feature will NOT solve]
+- [Feature explicitly deferred to next cycle]
+- Open questions we don't yet have answers to:
+  - [ ] [Question]
+
+## Supporting context
+- Analytics: [Key metric, current state]
+- User research: [Link or 1-sentence summary]
+- Comparable experiences: [2–3 links or screenshots]
+- Prior attempts: [What was tried before and why it didn't work]</pre>
+      </div>
+    </section>
+
+    <!-- PLAYBOOK -->
+    <section id="playbook" class="page">
+      <header class="section-head">
+        <p class="eyebrow">Section 02</p>
+        <h1>The designer's playbook</h1>
+        <p>Seven lenses for working any brief — not seven sequential steps you must complete before you are allowed to design. Use the lenses that matter for your situation. A junior designer on an unfamiliar problem may walk through all seven; a senior designer on a solid brief may only need two or three.</p>
+      </header>
+
+      <div class="callout callout-info">🧭 <strong>Not a waterfall.</strong> The skill is knowing which lenses your brief needs most, not completing every step before moving on. Each lens has a "Skip if…" note to help you decide fast.</div>
+
+      <h2 class="section-title">Route your work from the brief score</h2>
+      <div class="score-grid">
+        <div class="routing-card r-red"><span class="r-score">Score 0–40</span>Brief is under-specified. Work through Lenses 1 → 2 → 3 → 4 before touching Figma. Schedule Lens 7 before mid-fidelity.</div>
+        <div class="routing-card r-amber"><span class="r-score">Score 40–70</span>Brief is workable but has gaps. Skim Lens 1, focus on Lenses 3 and 4 to fill holes, then use Lens 6 to scope your design effort.</div>
+        <div class="routing-card r-green"><span class="r-score">Score 70+</span>Brief is solid. Validate your problem framing (Lens 4), map context (Lens 5), then design. Lens 7 before high fidelity.</div>
+      </div>
+
+      <h2 class="section-title">Seven lenses</h2>
+
+      <div class="step-acc step-active" id="step-1">
+        <button type="button" class="step-header" onclick="toggleStep('step-1')">
+          <span class="step-num">1</span>
+          <div class="step-meta">
+            <h3>Triage — Read the brief and score it</h3>
+            <p class="sum">Before doing anything else, establish a clear-eyed view of what you have to work with.</p>
+          </div>
+          <span class="step-badge">~30 min</span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <div class="step-body"><div class="step-inner">
+          <p>Read brief in full once without notes. Score with the five dimensions from Section 1 (15–20 min).</p>
+          <ul>
+            <li><strong>Below 40:</strong> Don't start designing. Write gaps (see Lens 3) and schedule a 30-min brief alignment with PM.</li>
+            <li><strong>40–60:</strong> Sketch and explore, but document every assumption. These will need validation.</li>
+            <li><strong>60+:</strong> Start. Use remaining lenses to sharpen understanding before going to mid or high fidelity.</li>
+          </ul>
+          <p><strong>What to look for:</strong> Is problem statement describing a problem or a solution? Is there a real user described, or just "users" generically? Can you tell what success looks like after launch? Are things you'd design first that might be explicitly out of scope?</p>
+          <div class="callout callout-tip">💡 <strong>Tip:</strong> Write your initial gut reaction at the top of your design file before you start work. It often captures instincts you will lose once you are deep in the details.</div>
+          <div class="skip-note">⏭ <strong>Skip if:</strong> You already scored this brief when it arrived and score is 70+. Go directly to Lens 3 if the problem is clearly user-centered, or Lens 4 if you just want to validate your own problem framing.</div>
+        </div></div>
+      </div>
+
+      <div class="step-acc" id="step-2">
+        <button type="button" class="step-header" onclick="toggleStep('step-2')">
+          <span class="step-num">2</span>
+          <div class="step-meta">
+            <h3>Reframe — Convert requirements to Jobs to Be Done</h3>
+            <p class="sum">Reframing every requirement as a JTBD shifts your focus from what to build to why users need it.</p>
+          </div>
+          <span class="step-badge">~45 min</span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <div class="step-body"><div class="step-inner">
+          <p><strong>Why it matters</strong> — requirement tells you <em>what</em>, JTBD tells you <em>why</em>, leaves room for better solutions.</p>
+          <div class="formula-box"><strong>When</strong> [situation / trigger], I want to [motivation / action], so I can [desired outcome / progress].</div>
+          <p><strong>Transform example:</strong> Brief says: "Add a filter to the search results page for price, rating, and distance." → Reframed: "When I'm looking at 40+ search results and can't find the right option, I want to quickly narrow to results that fit my constraints, so I can make a confident choice without feeling overwhelmed."</p>
+          <p><strong>What this unlocks:</strong> Once you have the JTBD, you can ask: is a filter really the best way? Maybe smarter defaults, a "best match" sort, or a simplified 2-step flow works better. The filter might still win — but now you're choosing it because it's best, not because it was specified.</p>
+          <ul>
+            <li>Take each user story/requirement and write its JTBD</li>
+            <li>Pay attention to "so I can" — it reveals what user is optimising for</li>
+            <li>If you can't write the JTBD for a requirement, that's a signal the requirement needs more PM input</li>
+          </ul>
+          <div class="skip-note">⏭ <strong>Skip if:</strong> The brief already frames requirements in user terms and is clearly not solution-first. Still worth a quick scan — if the JTBD is only implied rather than stated, spending 20 minutes writing it out prevents mid-sprint misalignment.</div>
+          <div class="fw-link-row">
+            <span class="fw-chip" onclick="scrollToFw('fw-jtbd')" role="button" tabindex="0">Jobs to Be Done →</span>
+            <span class="fw-chip" onclick="scrollToFw('fw-forces')" role="button" tabindex="0">Forces of Progress →</span>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="step-acc" id="step-3">
+        <button type="button" class="step-header" onclick="toggleStep('step-3')">
+          <span class="step-num">3</span>
+          <div class="step-meta">
+            <h3>Gap hunt — Identify what is missing before you start</h3>
+            <p class="sum">Every brief has gaps. Find them explicitly, then decide which ones need answers before you design.</p>
+          </div>
+          <span class="step-badge">~30 min</span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <div class="step-body"><div class="step-inner">
+          <div class="gap-q"><strong>01.</strong> What does the user do immediately before arriving at this feature? <em>(Shapes what mental model and expectations they bring.)</em></div>
+          <div class="gap-q"><strong>02.</strong> What does the user do after they complete this flow — if it goes well? <em>(Determines what success state to design toward.)</em></div>
+          <div class="gap-q"><strong>03.</strong> What happens if the user fails or abandons partway through? <em>(Error states and partial states are often the hardest to design and most impactful.)</em></div>
+          <div class="gap-q"><strong>04.</strong> What data is available on this problem right now? <em>(If there's none, what assumption are we designing on?)</em></div>
+          <div class="gap-q"><strong>05.</strong> Is this the first time a user sees this feature or a repeat interaction? <em>(First-time flows need more guidance; repeat flows need efficiency.)</em></div>
+          <div class="gap-q"><strong>06.</strong> What would a 5-star outcome look like for the user — in their own words? <em>(Forces specificity about the user's actual goal, beyond the feature.)</em></div>
+          <div class="gap-q"><strong>07.</strong> What are the two or three most important decisions the user has to make in this flow? <em>(Identifies cognitive load peaks — where design needs to do the most work.)</em></div>
+          <div class="gap-q"><strong>08.</strong> What does an empty state look like (new user, no data yet, zero results)? <em>(Briefs often skip empty states, which become the most-noticed QA bugs.)</em></div>
+          <div class="gap-q"><strong>09.</strong> Are there any legal, compliance, or accessibility requirements that constrain this design? <em>(Non-obvious constraints discovered late can require major rework.)</em></div>
+          <div class="gap-q"><strong>10.</strong> Who has the final say on whether this design is approved — and what do they care most about? <em>(Stakeholder preferences discovered at review kill good work. Surface them now.)</em></div>
+          <p><strong>Categorise gaps:</strong> Blocking (cannot design without answer — schedule PM alignment) vs. Assumption (can design with stated assumption, will need validation — document at top of Figma file).</p>
+          <div class="skip-note">⏭ <strong>Skip if:</strong> The brief scores 70+ across all five dimensions. But still scan the 10 questions — one almost always surfaces something worth a quick Slack message before you start.</div>
+        </div></div>
+      </div>
+
+      <div class="step-acc" id="step-4">
+        <button type="button" class="step-header" onclick="toggleStep('step-4')">
+          <span class="step-num">4</span>
+          <div class="step-meta">
+            <h3>Problem framing — Write your own problem statement</h3>
+            <p class="sum">Before sketching a single screen, write the problem you're actually solving.</p>
+          </div>
+          <span class="step-badge">~20 min</span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <div class="step-body"><div class="step-inner">
+          <div class="formula-box">[User] needs a way to [action/goal] because [insight/barrier]. We'll know we've succeeded when [measurable outcome].</div>
+          <p><strong>How Might We:</strong> Convert problem statement to HMW form. Signals a solution is possible, invites multiple directions.</p>
+          <p><strong>Example:</strong> Problem → "Users with many results are overwhelmed and don't convert." | HMW → "How might we help users who feel overwhelmed quickly find an option they feel confident about?"</p>
+          <p><strong>5 Whys — find root problem:</strong> Run 5 whys if problem statement feels like a symptom. Example chain: "60% of users drop off at search results." Why? → "They can't find what they're looking for." Why? → "Results are unsorted and don't match what they described." Why? → "The search algorithm doesn't use their full input." Why? → "The input form doesn't capture enough preference detail." Root cause! In this example, adding a filter treats a symptom. The real fix is the search input — a completely different design problem.</p>
+          <div class="callout callout-warn">⚠️ <strong>Warning:</strong> Share your problem statement with the PM before designing. If they say it is not quite right, the misalignment would have surfaced in review and cost weeks. Five minutes of conversation now is worth days of rework later.</div>
+          <div class="skip-note">⏭ <strong>Skip if:</strong> The brief already contains a clear, user-centered problem statement and you fully agree with it. Even then, a 10-minute 5 Whys pass is rarely wasted.</div>
+          <div class="fw-link-row">
+            <span class="fw-chip" onclick="scrollToFw('fw-ps')" role="button" tabindex="0">Problem Statement →</span>
+            <span class="fw-chip" onclick="scrollToFw('fw-hmw')" role="button" tabindex="0">How Might We →</span>
+            <span class="fw-chip" onclick="scrollToFw('fw-5whys')" role="button" tabindex="0">5 Whys →</span>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="step-acc" id="step-5">
+        <button type="button" class="step-header" onclick="toggleStep('step-5')">
+          <span class="step-num">5</span>
+          <div class="step-meta">
+            <h3>Context mapping — Map the before, during, and after</h3>
+            <p class="sum">Sketch the user's full experience around this feature — not just the screens in scope.</p>
+          </div>
+          <span class="step-badge">~30 min</span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <div class="step-body"><div class="step-inner">
+          <p><strong>The three-zone map:</strong></p>
+          <ul>
+            <li><strong>Before:</strong> What triggers this flow? User's mental state when they arrive? What do they already know? What do they expect?</li>
+            <li><strong>During:</strong> The feature itself. What decisions do they make? What information do they need? Where could they get stuck?</li>
+            <li><strong>After:</strong> What happens if they succeed? If they fail? Where do they go next? What feeling do you want them to leave with?</li>
+          </ul>
+          <p><strong>Why it matters:</strong> Designers who only think about "During" miss the most important design work. A well-designed entry point reduces cognitive load before the user starts. A well-designed success state drives re-engagement and trust. Both are usually absent from briefs.</p>
+          <p><strong>Low-fidelity is fine:</strong> A rough sketch with three columns on paper, or a three-section sticky note, is enough. The goal is to make invisible context visible before you open Figma.</p>
+          <div class="skip-note">⏭ <strong>Skip if:</strong> You are extending an existing flow you know well, or the brief already includes a journey map. This lens matters most when you are new to the user type, the product area, or the feature is a first-time experience.</div>
+        </div></div>
+      </div>
+
+      <div class="step-acc" id="step-6">
+        <button type="button" class="step-header" onclick="toggleStep('step-6')">
+          <span class="step-num">6</span>
+          <div class="step-meta">
+            <h3>Scope — Decide what to design now vs. later</h3>
+            <p class="sum">Not everything in a brief has equal design value. Prioritise ruthlessly.</p>
+          </div>
+          <span class="step-badge">~20 min</span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <div class="step-body"><div class="step-inner">
+          <p><strong>The design MoSCoW</strong> — run a quick pass on interactions from Lens 5:</p>
+          <ul>
+            <li><strong>Must design:</strong> Core flow, primary success state, critical error state. Full design attention and multiple iterations.</li>
+            <li><strong>Should design:</strong> Secondary flows, edge cases affecting &gt;10% of users, empty states. After core is solid.</li>
+            <li><strong>Could design:</strong> Nice-to-have polish, micro-interactions, delighters. Only if time allows.</li>
+            <li><strong>Won't design (now):</strong> Adjacent features, future states, anything explicitly out-of-scope. Document so they're not forgotten.</li>
+          </ul>
+          <p><strong>Focus design energy:</strong> Common mistake is spending equal time on all screens. The screen where users make their primary decision deserves 5× more design iterations than a confirmation page. Identify that screen early and protect time for it.</p>
+          <div class="callout callout-tip">💡 <strong>Tip:</strong> Share your design scope list with the PM during your Lens 7 alignment. A written scope prevents silent expansion mid-sprint.</div>
+          <div class="skip-note">⏭ <strong>Skip if:</strong> The brief already has tight, explicit scope with out-of-scope items listed. Apply this lens if you are 1–2 weeks into a project and feel like there is too much to design well.</div>
+          <div class="fw-link-row">
+            <span class="fw-chip" onclick="scrollToFw('fw-moscow')" role="button" tabindex="0">MoSCoW →</span>
+            <span class="fw-chip" onclick="scrollToFw('fw-kano')" role="button" tabindex="0">Kano Model →</span>
+            <span class="fw-chip" onclick="scrollToFw('fw-rice')" role="button" tabindex="0">RICE Scoring →</span>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="step-acc" id="step-7">
+        <button type="button" class="step-header" onclick="toggleStep('step-7')">
+          <span class="step-num">7</span>
+          <div class="step-meta">
+            <h3>PM alignment — One 30-minute alignment session</h3>
+            <p class="sum">Before going to high fidelity, spend 30 minutes with the PM — not to present, but to validate understanding.</p>
+          </div>
+          <span class="step-badge">30 min with PM</span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <div class="step-body"><div class="step-inner">
+          <p><strong>What to cover:</strong> Your problem statement (read aloud: "Does this match your understanding?"); your JTBD reframes (verify each — corrections here save days); blocking gaps from Lens 3 (get answers before session ends); your design MoSCoW (confirm in/out of scope); your documented assumptions (confirm PM agrees they're reasonable).</p>
+          <p><strong>What to bring:</strong> Rough concept sketches if you have them, but don't show polished work. Goal is alignment on <em>understanding</em>, not feedback on execution. Polished frames too early shifts conversation from "are we solving the right problem?" to "I'd make the button bigger."</p>
+          <p><strong>After this session:</strong> You are cleared to go to high fidelity. All blocking questions answered, problem framing validated, scope agreed. Any feedback from here should be about execution quality, not problem definition.</p>
+          <div class="callout callout-info">📌 <strong>Info:</strong> Document the outcomes of this session in your design file or in a brief comment. When someone asks why you made a design decision, "we aligned on this on [date] with [PM]" is the strongest answer.</div>
+          <div class="skip-note">⏭ <strong>Skip if:</strong> You have very high confidence in your problem framing, the PM is embedded day-to-day in the design process, and the brief score is 80+. For most projects this session is not optional — it is the cheapest quality gate available to you.</div>
+        </div></div>
+      </div>
+
+      <h2 class="section-title">When to push back — and how</h2>
+      <p style="margin:0 0 1rem;color:var(--text-2);font-size:0.93rem">Pushing back on a weak brief is not a soft skill — it's a professional responsibility. Designing on bad inputs wastes everyone's time. Here's when to stop, and what to say.</p>
+      <div class="callout callout-warn">⚠️ <strong>The rule:</strong> If a brief scores below 40, do not start designing. Return it. A design built on a sub-40 brief has a near-100% chance of being substantially reworked before it ships.</div>
+
+      <div class="accordion sev-stop" id="pb-1">
+        <button type="button" class="accordion-header" onclick="toggleDim('pb-1')"><span class="chev" aria-hidden="true"></span><span>🔴 <strong>The brief describes a solution, not a problem</strong></span></button>
+        <div class="accordion-body"><div class="accordion-inner">
+          <p>Most common brief failure. When you start designing a prescribed solution, you've handed your design thinking to whoever wrote the requirements.</p>
+          <p><strong>What to say:</strong></p>
+          <div class="example-box">I want to make sure I'm solving the right problem before I start on the UI. Can we spend 20 minutes talking through what the user is actually struggling with, so I have room to find the best solution — which might be different from what's in the brief?</div>
+        </div></div>
+      </div>
+      <div class="accordion sev-stop" id="pb-2">
+        <button type="button" class="accordion-header" onclick="toggleDim('pb-2')"><span class="chev" aria-hidden="true"></span><span>🔴 <strong>There's no definition of success — nothing to design toward</strong></span></button>
+        <div class="accordion-body"><div class="accordion-inner">
+          <p>Without measurable outcome, design review becomes subjective and the project never ends. You can't validate whether your design worked post-launch.</p>
+          <p><strong>What to say:</strong></p>
+          <div class="example-box">Before I start, I want to make sure we agree on what success looks like so I'm designing toward the right thing. What would change in the product metrics if this feature worked? Can we add that to the brief?</div>
+        </div></div>
+      </div>
+      <div class="accordion sev-stop" id="pb-3">
+        <button type="button" class="accordion-header" onclick="toggleDim('pb-3')"><span class="chev" aria-hidden="true"></span><span>🔴 <strong>The scope keeps expanding mid-sprint</strong></span></button>
+        <div class="accordion-body"><div class="accordion-inner">
+          <p>If the brief wasn't explicit about what's out of scope, every stakeholder review becomes a wishlist session. This is a brief problem, not a design problem.</p>
+          <p><strong>What to say:</strong></p>
+          <div class="example-box">That's a great idea — can we add it to the brief as a 'Won't have this sprint' with a note to revisit next cycle? If we add it now, we won't be able to ship the core feature on time, and I want to protect the quality of what we've already designed.</div>
+        </div></div>
+      </div>
+      <div class="accordion sev-stop" id="pb-4">
+        <button type="button" class="accordion-header" onclick="toggleDim('pb-4')"><span class="chev" aria-hidden="true"></span><span>🔴 <strong>The timeline is impossibly short for the scope</strong></span></button>
+        <div class="accordion-body"><div class="accordion-inner">
+          <p>Rushing design doesn't save time — it shifts the cost to engineering rework and QA bugs. Negotiate scope to fit the time, not the other way around.</p>
+          <p><strong>What to say:</strong></p>
+          <div class="example-box">In two weeks I can do the core flow with three main states really well, or I can do everything in the brief at a quality level we'd be embarrassed to ship. Which would you prefer? Let's agree on a two-week version now and plan the full version for the next sprint.</div>
+        </div></div>
+      </div>
+      <div class="accordion sev-caution" id="pb-5">
+        <button type="button" class="accordion-header" onclick="toggleDim('pb-5')"><span class="chev" aria-hidden="true"></span><span>🟡 <strong>The brief is built entirely on assumptions — no user data</strong></span></button>
+        <div class="accordion-body"><div class="accordion-inner">
+          <p>Not always a hard stop — sometimes you must move fast. But designing a major flow with zero user evidence is significant risk that should be named explicitly.</p>
+          <p><strong>What to say:</strong></p>
+          <div class="example-box">I am happy to start, but I want to flag that we are designing this entirely on internal assumptions about what users want. Can we do 3 quick user calls before I go to high fidelity, or should I document our assumptions now so we can test them in the first usability session?</div>
+        </div></div>
+      </div>
+      <div class="accordion sev-stop" id="pb-6">
+        <button type="button" class="accordion-header" onclick="toggleDim('pb-6')"><span class="chev" aria-hidden="true"></span><span>🔴 <strong>PM says: 'Just start designing — we can figure it out as we go'</strong></span></button>
+        <div class="accordion-body"><div class="accordion-inner">
+          <p>Sounds collaborative but means the brief doesn't exist yet. Figuring it out as you go means multiple major pivots, stakeholder opinions substituting for user research, and significant work thrown away. The most expensive design phase is the one where you change direction after engineering has already started building.</p>
+          <p><strong>What to say:</strong></p>
+          <div class="example-box">I want to move fast too — totally agree. What I need is 45 minutes to align on three things: the user problem we are solving, what done looks like, and what is out of scope this sprint. Without those three things I will produce designs that feel right but cannot be validated or shipped confidently. Can we do that call today or tomorrow?</div>
+        </div></div>
+      </div>
+      <div class="accordion sev-stop" id="pb-7">
+        <button type="button" class="accordion-header" onclick="toggleDim('pb-7')"><span class="chev" aria-hidden="true"></span><span>🔴 <strong>The 'brief' is a 3-bullet Jira ticket or a Slack message</strong></span></button>
+        <div class="accordion-body"><div class="accordion-inner">
+          <p>One of the most common situations. A ticket saying "Add dark mode," "Fix the onboarding," or "Make checkout faster" is a feature request, not a brief. Designing from it without clarification guarantees wasted effort.</p>
+          <p><strong>What to say:</strong></p>
+          <div class="example-box">I can work from this — I just want to make sure I am solving the right thing. I am going to write up a quick problem statement and two acceptance criteria, then send it to you to confirm before I start. Should take me 20 minutes. That way if I have misread the intent we catch it before I have spent a day designing the wrong thing.</div>
+          <p><strong>Why this works:</strong> You are not refusing to work — you are protecting both of you from wasted effort. Writing and confirming the problem statement also gives the PM a low-friction way to course-correct.</p>
+        </div></div>
+      </div>
+      <div class="accordion sev-caution" id="pb-8">
+        <button type="button" class="accordion-header" onclick="toggleDim('pb-8')"><span class="chev" aria-hidden="true"></span><span>🟡 <strong>Stakeholders keep giving conflicting feedback at design review</strong></span></button>
+        <div class="accordion-body"><div class="accordion-inner">
+          <p>Conflicting review feedback is almost always a brief problem. When the problem, user, and success definition weren't agreed upfront, every stakeholder brings their own interpretation — and the designer ends up referee between competing opinions.</p>
+          <p><strong>What to say:</strong></p>
+          <div class="example-box">I am hearing different perspectives on what this should do — which tells me we might have different views of who the primary user is and what success looks like. Before the next round, can we spend 20 minutes aligning on those two things? It will make the next review much more productive for everyone.</div>
+        </div></div>
+      </div>
+
+      <h2 class="section-title">When does a brief need research before design?</h2>
+      <p style="margin:0 0 1rem;color:var(--text-2);font-size:0.93rem">Not every brief warrants a full discovery phase — but some briefs are too risky to design without it.</p>
+      <table class="data-table">
+        <thead><tr><th>Situation</th><th>Research needed?</th><th>What kind</th></tr></thead>
+        <tbody>
+          <tr><td>Brief score 60+ with user quotes and data</td><td><span class="res-badge res-no">No — design can start</span></td><td>Review existing research; no new research needed</td></tr>
+          <tr><td>Brief score 40–60, assumptions documented</td><td><span class="res-badge res-maybe">Maybe — 1–2 days</span></td><td>3–5 user interviews to validate the problem statement before mid-fidelity</td></tr>
+          <tr><td>New user segment or market you haven't designed for before</td><td><span class="res-badge res-yes">Yes — before sketching</span></td><td>Contextual inquiry or diary study; you need to understand their mental model first</td></tr>
+          <tr><td>Brief score below 40, problem is unclear</td><td><span class="res-badge res-yes">Yes — fix brief first</span></td><td>Generative research to define the problem; don't start designing until you have a validated problem statement</td></tr>
+          <tr><td>Redesign of an existing flow with analytics data</td><td><span class="res-badge res-maybe">Light — usability test</span></td><td>Watch 5 users use the current flow. You'll see the real problem in under 2 hours.</td></tr>
+          <tr><td>High-stakes flow (payments, health, safety)</td><td><span class="res-badge res-yes">Yes — before and after</span></td><td>Usability testing at prototype stage is non-negotiable; risk of harm is too high to skip</td></tr>
+        </tbody>
+      </table>
+
+      <h2 class="section-title">How to coach your PM to write better briefs</h2>
+      <p style="margin:0 0 1rem;color:var(--text-2);font-size:0.93rem">Designers rarely write briefs — but they can improve brief culture on their team. This is one of the highest-leverage things a senior designer can do.</p>
+      <div class="two-col">
+        <div class="tier-card tier-do">
+          <h4>Do this</h4>
+          <ol>
+            <li><strong>Share your problem statement back</strong> — After reading every brief, write your own one-sentence problem statement and send it to the PM: "Here's how I'm reading the problem — does this match your intent?" This teaches PMs what you need by showing them what good looks like.</li>
+            <li><strong>Make the Brief Score visible</strong> — Share the 0–100 scoring framework with your PM. Frame it as a tool to help them, not a report card. "If the brief scores above 60, I can start immediately — here's what that looks like."</li>
+            <li><strong>Run one brief-writing workshop</strong> — Take a recent brief and rewrite it together with the PM using the Anatomy checklist. One session converts abstract guidance into concrete muscle memory.</li>
+            <li><strong>Celebrate great briefs publicly</strong> — When a PM writes a brief that's clear, grounded in user data, and includes edge cases — say so in the team channel. Positive reinforcement shapes culture faster than process docs.</li>
+          </ol>
+        </div>
+        <div class="tier-card tier-avoid">
+          <h4>Avoid</h4>
+          <ol>
+            <li><strong>Rewarding bad briefs by designing anyway</strong> — If you consistently produce good work from bad briefs, you've inadvertently taught the team that bad briefs are acceptable.</li>
+            <li><strong>Sending long lists of questions</strong> — A Slack message with 12 questions feels like homework. Pick the one most blocking question, ask it, then ask the next. It's faster for the PM and more productive for you.</li>
+            <li><strong>Treating brief quality as the PM's problem alone</strong> — Brief quality is a joint outcome. The best design teams co-create briefs — the PM brings business context, the designer brings user and systems knowledge.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRAMEWORKS -->
+    <section id="frameworks" class="page">
+      <header class="section-head">
+        <p class="eyebrow">Section 03</p>
+        <h1>Framework finder &amp; reference</h1>
+        <p>13 tools organised around where you are right now. Pick your situation and get a focused recommendation, or browse the full library below.</p>
+      </header>
+
+      <p class="eyebrow" style="margin-bottom:0.35rem">Where are you right now?</p>
+      <div class="sit-chips" id="sit-chips">
+        <button type="button" class="sit-chip active" data-sit="all" onclick="setSituation(this,'all')">All frameworks</button>
+        <button type="button" class="sit-chip" data-sit="just-got-brief" onclick="setSituation(this,'just-got-brief')">Just got a brief</button>
+        <button type="button" class="sit-chip" data-sit="feels-like-solution" onclick="setSituation(this,'feels-like-solution')">Brief feels like a solution</button>
+        <button type="button" class="sit-chip" data-sit="users-not-adopting" onclick="setSituation(this,'users-not-adopting')">Users aren't adopting</button>
+        <button type="button" class="sit-chip" data-sit="too-many-features" onclick="setSituation(this,'too-many-features')">Too many features</button>
+        <button type="button" class="sit-chip" data-sit="need-directions" onclick="setSituation(this,'need-directions')">Need design directions</button>
+        <button type="button" class="sit-chip" data-sit="scope-creep" onclick="setSituation(this,'scope-creep')">Scope keeps growing</button>
+        <button type="button" class="sit-chip" data-sit="missing-metrics" onclick="setSituation(this,'missing-metrics')">No success metrics</button>
+        <button type="button" class="sit-chip" data-sit="high-risk" onclick="setSituation(this,'high-risk')">High-risk feature</button>
+        <button type="button" class="sit-chip" data-sit="writing-brief" onclick="setSituation(this,'writing-brief')">Writing a brief</button>
+      </div>
+
+      <div class="rec-panel" id="rec-panel" aria-live="polite"></div>
+      <p class="count-bar" id="fw-count-bar">Showing all 13 frameworks — click any card to expand it</p>
+
+      <div class="fw-grid" id="fw-grid">
+        <article class="fw-card" id="fw-jtbd" data-sits="just-got-brief feels-like-solution users-not-adopting high-risk">
+          <button type="button" class="fw-head" onclick="toggleFwCard('fw-jtbd')">
+            <div>
+              <div class="fw-title-row">
+                <span class="badge badge-discovery">discovery</span>
+                <span class="badge badge-playbook">Playbook · Lens 2</span>
+              </div>
+              <p class="fw-name">Jobs to Be Done</p>
+              <p class="fw-tagline">Reframe features as user progress — "When… I want to… so I can…"</p>
+            </div>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="fw-body"><div class="fw-inner">
+            <p><strong>When to use:</strong> When a brief describes what to build but not why. When you suspect the specified feature isn't the best solution. When you need to align PM and design on the actual user goal.</p>
+            <p><strong>Formula:</strong> <strong>When</strong> [situation/trigger], <strong>I want to</strong> [motivation/action], <strong>so I can</strong> [desired outcome/progress].</p>
+            <p><strong>Example:</strong> Brief: "Add a filter to search results." → JTBD: "When I'm looking at 40+ results and feel overwhelmed, I want to quickly narrow to options that fit my constraints, so I can make a confident choice without second-guessing myself." → This opens up: maybe the fix is smarter defaults, not a filter.</p>
+          </div></div>
+        </article>
+
+        <article class="fw-card" id="fw-forces" data-sits="users-not-adopting">
+          <button type="button" class="fw-head" onclick="toggleFwCard('fw-forces')">
+            <div>
+              <div class="fw-title-row"><span class="badge badge-discovery">discovery</span></div>
+              <p class="fw-name">Forces of Progress</p>
+              <p class="fw-tagline">Why users switch — or don't. Map the four forces that drive and block adoption.</p>
+            </div>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="fw-body"><div class="fw-inner">
+            <p><strong>When to use:</strong> When you're designing a feature that requires users to change existing behaviour. When adoption is lower than expected. When users say they "like" a feature but don't use it.</p>
+            <p><strong>Formula:</strong> Switching happens when <strong>Push</strong> (frustration with current) + <strong>Pull</strong> (appeal of new) outweighs <strong>Anxiety</strong> (fear of switching) + <strong>Habit</strong> (inertia of current behaviour).</p>
+            <p><strong>Example:</strong> New messaging feature — Push: "I miss host responses because I don't check the app." Pull: "I'd see my messages immediately." Anxiety: "Will I get too many notifications?" Habit: "I always just use email." → Design implication: the Anxiety (notification overload) is the real barrier, not the Push or Pull. Design should lead with notification controls, not messaging features.</p>
+          </div></div>
+        </article>
+
+        <article class="fw-card" id="fw-5whys" data-sits="feels-like-solution high-risk">
+          <button type="button" class="fw-head" onclick="toggleFwCard('fw-5whys')">
+            <div>
+              <div class="fw-title-row"><span class="badge badge-discovery">discovery</span></div>
+              <p class="fw-name">5 Whys</p>
+              <p class="fw-tagline">Ask why five times to find the root cause hiding behind the symptom.</p>
+            </div>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="fw-body"><div class="fw-inner">
+            <p><strong>When to use:</strong> When the problem statement feels like a symptom of something deeper. When the brief describes a recurring issue. When you suspect the prescribed solution is treating the wrong thing.</p>
+            <p><strong>Formula:</strong> State the problem. Ask "Why does this happen?" five times, each time using the previous answer as the new problem.</p>
+            <p><strong>Example:</strong> "60% of users drop off at search results." Why? → Can't find right option. Why? → Results don't match what they described. Why? → Algorithm doesn't use their full input. Why? → Input form doesn't capture enough preference detail. Root cause: Fix the search input form, not the results filter.</p>
+          </div></div>
+        </article>
+
+        <article class="fw-card" id="fw-assumption" data-sits="users-not-adopting high-risk writing-brief">
+          <button type="button" class="fw-head" onclick="toggleFwCard('fw-assumption')">
+            <div>
+              <div class="fw-title-row"><span class="badge badge-discovery">discovery</span></div>
+              <p class="fw-name">Assumption Mapping</p>
+              <p class="fw-tagline">Surface what you don't know — before you design on it.</p>
+            </div>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="fw-body"><div class="fw-inner">
+            <p><strong>When to use:</strong> When a brief has no user research. When you're designing a high-stakes or first-in-category experience. Before sharing a brief with the design team.</p>
+            <p><strong>Formula:</strong> List all assumptions embedded in the brief. Plot each on a 2×2: Importance (high/low) vs Evidence (strong/weak). High importance + weak evidence = test before designing.</p>
+            <p><strong>Example:</strong> "Users will increase booking rate if we add a price comparison tool." Assumptions: (1) Price is the primary decision factor [High importance, Low evidence — test first]; (2) Users compare prices across sessions [Medium importance, Medium evidence]; (3) A comparison tool is technically feasible in sprint [High importance, High evidence — safe to assume].</p>
+          </div></div>
+        </article>
+
+        <article class="fw-card" id="fw-ps" data-sits="just-got-brief feels-like-solution missing-metrics writing-brief">
+          <button type="button" class="fw-head" onclick="toggleFwCard('fw-ps')">
+            <div>
+              <div class="fw-title-row">
+                <span class="badge badge-definition">definition</span>
+                <span class="badge badge-playbook">Playbook · Lens 4</span>
+              </div>
+              <p class="fw-name">Problem Statement</p>
+              <p class="fw-tagline">One sentence that defines the problem and a measurable success condition.</p>
+            </div>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="fw-body"><div class="fw-inner">
+            <p><strong>When to use:</strong> At the start of any design project. When the brief describes a feature without explaining the user problem. When you want to validate shared understanding with the PM.</p>
+            <p><strong>Formula:</strong> <strong>[User]</strong> needs a way to <strong>[action/goal]</strong> because <strong>[insight/barrier]</strong>. We'll know we've succeeded when <strong>[measurable outcome]</strong>.</p>
+            <p><strong>Example:</strong> "First-time guests on mobile need a way to message hosts before booking because they're anxious about choosing wrong and can't assess trust from photos alone. We'll know we've succeeded when the message-to-booking conversion rate reaches 45% (from 23%) within 60 days of launch."</p>
+          </div></div>
+        </article>
+
+        <article class="fw-card" id="fw-hmw" data-sits="need-directions">
+          <button type="button" class="fw-head" onclick="toggleFwCard('fw-hmw')">
+            <div>
+              <div class="fw-title-row">
+                <span class="badge badge-ideation">ideation</span>
+                <span class="badge badge-playbook">Playbook · Lens 4</span>
+              </div>
+              <p class="fw-name">How Might We</p>
+              <p class="fw-tagline">Reframe problems as opportunity questions — open up design directions.</p>
+            </div>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="fw-body"><div class="fw-inner">
+            <p><strong>When to use:</strong> When you have a solid problem statement but need to explore multiple solution directions. When the team is locked into one solution. When you want to generate diverse concepts before converging.</p>
+            <p><strong>Formula:</strong> Convert problem statements into "How might we…" questions. Each well-scoped HMW opens one design direction. Aim for 3–5 before converging.</p>
+            <p><strong>Example:</strong> Problem: "Users feel overwhelmed by too many search results and don't convert." → HMWs: "How might we help users quickly narrow to options that fit their constraints?" / "How might we reduce the number of decisions users need to make?" / "How might we increase users' confidence in their choice before they click through?" → Each HMW is a different design direction: filters, smart defaults, or social proof.</p>
+          </div></div>
+        </article>
+
+        <article class="fw-card" id="fw-ost" data-sits="need-directions">
+          <button type="button" class="fw-head" onclick="toggleFwCard('fw-ost')">
+            <div>
+              <div class="fw-title-row"><span class="badge badge-definition">definition</span></div>
+              <p class="fw-name">Opportunity Solution Tree</p>
+              <p class="fw-tagline">Visualise how multiple solution directions connect back to one desired outcome.</p>
+            </div>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="fw-body"><div class="fw-inner">
+            <p><strong>When to use:</strong> When you have multiple possible solutions and need to show how they relate to the same goal. When the team is debating which solution is "right" without a shared frame. When you want to make trade-offs legible to stakeholders.</p>
+            <p><strong>Formula:</strong> Start with the desired outcome. Branch into opportunities (user needs/problems). Branch each opportunity into possible solutions. Solutions connect to outcomes, making trade-offs visible.</p>
+            <p><strong>Example:</strong> Outcome: Increase booking confidence → Opportunity: Users can't assess host trust → Solutions: (a) verified reviews, (b) host video intro, (c) instant messaging. All three solutions address the same opportunity but have different effort/impact profiles.</p>
+          </div></div>
+        </article>
+
+        <article class="fw-card" id="fw-shapeup" data-sits="scope-creep writing-brief">
+          <button type="button" class="fw-head" onclick="toggleFwCard('fw-shapeup')">
+            <div>
+              <div class="fw-title-row"><span class="badge badge-definition">definition</span></div>
+              <p class="fw-name">Shape Up Pitch</p>
+              <p class="fw-tagline">Appetite-first scoping — set the time budget before agreeing on scope.</p>
+            </div>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="fw-body"><div class="fw-inner">
+            <p><strong>When to use:</strong> When writing a brief or project pitch. When scope keeps expanding. When you need to defend a smaller, better-scoped project to stakeholders who want everything.</p>
+            <p><strong>Formula:</strong> Five sections — (1) <strong>Problem</strong>: the raw idea and what's wrong now; (2) <strong>Appetite</strong>: how much time we're willing to spend (2 weeks/6 weeks); (3) <strong>Solution</strong>: rough concept, not a spec; (4) <strong>Rabbit holes</strong>: specific things we're not doing; (5) <strong>No-gos</strong>: things explicitly out of scope.</p>
+            <p><strong>Example:</strong> Appetite: 2 weeks. Problem: Hosts miss guest messages because they don't check the app. Solution: Push notification with one-tap reply. Rabbit holes: Don't build a full notification settings system — just on/off. No-gos: No SMS integration this sprint.</p>
+          </div></div>
+        </article>
+
+        <article class="fw-card" id="fw-kano" data-sits="too-many-features">
+          <button type="button" class="fw-head" onclick="toggleFwCard('fw-kano')">
+            <div>
+              <div class="fw-title-row">
+                <span class="badge badge-prioritization">prioritization</span>
+                <span class="badge badge-playbook">Playbook · Lens 6</span>
+              </div>
+              <p class="fw-name">Kano Model</p>
+              <p class="fw-tagline">Categorise features by the type of value they deliver — not just priority.</p>
+            </div>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="fw-body"><div class="fw-inner">
+            <p><strong>When to use:</strong> When you have too many features in a brief and need to focus design effort. When stakeholders treat all features as equally important. When you want to protect the "must-have" quality before adding polish.</p>
+            <p><strong>Formula:</strong> Sort features into three categories — (1) <strong>Must-haves</strong> (Basic): Expected. Their absence causes severe dissatisfaction; their presence is invisible. Must be flawless. (2) <strong>Performance</strong>: More = better. Users notice and reward these proportionally. (3) <strong>Delighters</strong> (Excitement): Unexpected. They surprise and delight, but their absence isn't noticed.</p>
+            <p><strong>Example:</strong> Messaging feature — Must-have: message delivered and received reliably; Performance: message send speed, read receipts; Delighter: animated reactions to messages. Design implication: Spend 70% of design effort on reliability and speed before touching reactions.</p>
+          </div></div>
+        </article>
+
+        <article class="fw-card" id="fw-rice" data-sits="too-many-features">
+          <button type="button" class="fw-head" onclick="toggleFwCard('fw-rice')">
+            <div>
+              <div class="fw-title-row"><span class="badge badge-prioritization">prioritization</span></div>
+              <p class="fw-name">RICE Scoring</p>
+              <p class="fw-tagline">Score features by Reach, Impact, Confidence, and Effort to produce a defensible priority order.</p>
+            </div>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="fw-body"><div class="fw-inner">
+            <p><strong>When to use:</strong> When stakeholders are debating feature priority. When you need to present a priority order and defend it with data. When you have more features than sprints.</p>
+            <p><strong>Formula:</strong> RICE score = (Reach × Impact × Confidence) ÷ Effort. Reach: how many users affected per quarter. Impact: 3=massive, 2=high, 1=medium, 0.5=low, 0.25=minimal. Confidence: 100%=high, 80%=medium, 50%=low. Effort: person-weeks.</p>
+            <p><strong>Example:</strong> Filter feature — Reach: 2,000 users/quarter × Impact: 2 (high) × Confidence: 80% ÷ Effort: 2 weeks = RICE score of 1,600. Smart defaults — Reach: 2,000 × Impact: 1 × Confidence: 50% ÷ Effort: 1 week = 1,000. → Filter scores higher; prioritise first.</p>
+          </div></div>
+        </article>
+
+        <article class="fw-card" id="fw-ice" data-sits="too-many-features">
+          <button type="button" class="fw-head" onclick="toggleFwCard('fw-ice')">
+            <div>
+              <div class="fw-title-row"><span class="badge badge-prioritization">prioritization</span></div>
+              <p class="fw-name">ICE Scoring</p>
+              <p class="fw-tagline">A faster, simpler alternative to RICE when you need quick relative prioritization.</p>
+            </div>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="fw-body"><div class="fw-inner">
+            <p><strong>When to use:</strong> When you need a fast priority sort and don't have Reach data. When RICE feels too heavyweight for the decision. Good for sprint planning with a small team.</p>
+            <p><strong>Formula:</strong> ICE score = Impact × Confidence × Ease (1–10 each). Impact: how much will this move the metric? Confidence: how sure are you of that impact? Ease: how easy is it to implement?</p>
+            <p><strong>Example:</strong> Dark mode — Impact: 4, Confidence: 6, Ease: 5 = ICE 120. Notification badge — Impact: 8, Confidence: 8, Ease: 8 = ICE 512. → Notification badge first.</p>
+          </div></div>
+        </article>
+
+        <article class="fw-card" id="fw-moscow" data-sits="too-many-features scope-creep">
+          <button type="button" class="fw-head" onclick="toggleFwCard('fw-moscow')">
+            <div>
+              <div class="fw-title-row">
+                <span class="badge badge-prioritization">prioritization</span>
+                <span class="badge badge-playbook">Playbook · Lens 6</span>
+              </div>
+              <p class="fw-name">MoSCoW</p>
+              <p class="fw-tagline">Draw a hard line between what ships now and what doesn't — in writing.</p>
+            </div>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="fw-body"><div class="fw-inner">
+            <p><strong>When to use:</strong> When scope is ambiguous. When stakeholders keep adding to a sprint. When you want to protect the core experience from being diluted by adjacent requests.</p>
+            <p><strong>Formula:</strong> Sort every feature/flow into: <strong>Must have</strong>: non-negotiable for this sprint; <strong>Should have</strong>: important but not critical; <strong>Could have</strong>: nice-to-have if time allows; <strong>Won't have (now)</strong>: explicitly deferred — write this list as carefully as the Must list.</p>
+            <p><strong>Example:</strong> Search filter sprint — Must: filter by price and rating, empty state when no results, error state. Should: filter by distance, save last filter. Could: filter animations. Won't have now: filter presets, host-side filter settings. → Sharing the "Won't have now" list with stakeholders is as important as the Must list — it makes the scope boundary visible.</p>
+          </div></div>
+        </article>
+
+        <article class="fw-card" id="fw-heart" data-sits="just-got-brief missing-metrics">
+          <button type="button" class="fw-head" onclick="toggleFwCard('fw-heart')">
+            <div>
+              <div class="fw-title-row">
+                <span class="badge badge-measurement">measurement</span>
+                <span class="badge badge-playbook">Playbook · Lens 6</span>
+              </div>
+              <p class="fw-name">HEART Framework</p>
+              <p class="fw-tagline">Define success metrics before you design, not after launch.</p>
+            </div>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="fw-body"><div class="fw-inner">
+            <p><strong>When to use:</strong> When a brief is missing success metrics. When you want to measure a feature's impact on user experience. When "did it work?" is unclear.</p>
+            <p><strong>Formula:</strong> For each relevant dimension, define <strong>Goal → Signal → Metric</strong>. Dimensions: Happiness (user satisfaction/attitude), Engagement (depth of interaction), Adoption (new user uptake), Retention (do users return?), Task Success (can users complete what they came to do?). Pick 2–3 dimensions that matter most — not all five apply to every feature.</p>
+            <p><strong>Example (search results redesign):</strong> Task Success — Goal: users find &amp; select a result | Signal: result selected after search | Metric: search-to-selection rate &gt;52%. Happiness — Goal: confidence in choice | Signal: post-booking rating | Metric: satisfaction &gt;4.2/5. Engagement — Goal: users explore before deciding | Signal: results scrolled | Metric: median scroll depth &gt;3 results.</p>
+          </div></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PAGE_TITLES = {
+      home: 'Design Brief Field Guide',
+      anatomy: 'Anatomy & Score · Design Brief Field Guide',
+      playbook: 'Designer Playbook · Design Brief Field Guide',
+      frameworks: 'Frameworks & Finder · Design Brief Field Guide'
+    };
+
+    function handleHash() {
+      let slug = (location.hash || '#home').replace(/^#/, '') || 'home';
+      if (!['home', 'anatomy', 'playbook', 'frameworks'].includes(slug)) slug = 'home';
+      document.querySelectorAll('.page').forEach(function (p) {
+        p.classList.toggle('active', p.id === slug);
+      });
+      document.querySelectorAll('.nav-links a').forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('data-nav') === slug);
+      });
+      document.title = PAGE_TITLES[slug] || PAGE_TITLES.home;
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener('hashchange', handleHash);
+    window.addEventListener('DOMContentLoaded', handleHash);
+
+    function toggleDim(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.toggle('open');
+    }
+    function toggleStep(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.toggle('step-active');
+    }
+
+    var scorerState = [null, null, null, null, null];
+
+    function updateProgressDots() {
+      var count = scorerState.filter(function (v) { return v !== null; }).length;
+      for (var i = 0; i < 5; i++) {
+        var dot = document.getElementById('prog-dot-' + i);
+        if (dot) dot.classList.toggle('filled', scorerState[i] !== null);
+      }
+      var txt = document.getElementById('prog-text');
+      if (txt) txt.textContent = count + ' of 5 scored';
+    }
+
+    function toggleDimAcc(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle('open');
+    }
+
+    function setScore(dimIdx, points, btn) {
+      scorerState[dimIdx] = points;
+      var section = btn.closest('.level-btns');
+      if (section) {
+        section.querySelectorAll('.lvl-btn').forEach(function (b) { b.classList.remove('selected'); });
+      }
+      btn.classList.add('selected');
+      var chip = document.getElementById('dim-chip-' + dimIdx);
+      if (chip) {
+        chip.textContent = points + ' pts';
+        chip.classList.add('has-score');
+      }
+      var res = document.getElementById('scorer-result');
+      if (res) res.classList.add('visible');
+      updateProgressDots();
+      updateScorerTotal();
+    }
+
+    function updateScorerTotal() {
+      var scored = scorerState.filter(function (v) { return v !== null; });
+      var sum = scored.reduce(function (a, b) { return a + b; }, 0);
+      var totalEl = document.getElementById('scorer-total');
+      var bandEl = document.getElementById('scorer-band');
+      var noteEl = document.getElementById('scorer-note');
+      var res = document.getElementById('scorer-result');
+      if (totalEl) totalEl.textContent = String(sum);
+
+      var remaining = scorerState.filter(function (v) { return v === null; }).length;
+      if (noteEl) {
+        if (remaining === 0) noteEl.textContent = 'All five dimensions scored.';
+        else noteEl.textContent = remaining + ' dimension' + (remaining === 1 ? '' : 's') + ' remaining.';
+      }
+
+      var bandText = '';
+      var bandClass = '';
+      var complete = remaining === 0;
+      if (complete) {
+        if (sum <= 20) { bandText = '🔴 Blocked — return to PM'; bandClass = 'band-blocked'; }
+        else if (sum <= 40) { bandText = '🟠 At risk — very high revision probability'; bandClass = 'band-risk'; }
+        else if (sum <= 60) { bandText = '🟡 Workable — proceed with documented assumptions'; bandClass = 'band-work'; }
+        else if (sum <= 80) { bandText = '🟢 Good — design can start'; bandClass = 'band-good'; }
+        else { bandText = '⭐ Excellent — design sprint will run smoothly'; bandClass = 'band-excel'; }
+      } else if (scored.length > 0) {
+        bandText = 'Running total — band shows when all five are scored';
+      }
+      if (bandEl) bandEl.textContent = bandText;
+      if (res) res.className = 'scorer-result visible ' + bandClass;
+    }
+
+    function resetScorer() {
+      scorerState = [null, null, null, null, null];
+      document.querySelectorAll('.level-btns .lvl-btn').forEach(function (b) { b.classList.remove('selected'); });
+      for (var i = 0; i < 5; i++) {
+        var chip = document.getElementById('dim-chip-' + i);
+        if (chip) { chip.textContent = '—'; chip.classList.remove('has-score'); }
+      }
+      var res = document.getElementById('scorer-result');
+      if (res) res.className = 'scorer-result';
+      updateProgressDots();
+    }
+
+    function copyBriefTemplate() {
+      var pre = document.getElementById('brief-template-text');
+      var btn = document.getElementById('copy-template-btn');
+      if (!pre || !navigator.clipboard) return;
+      navigator.clipboard.writeText(pre.textContent).then(function () {
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(function () {
+          btn.textContent = 'Copy';
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    var sitRecommendations = {
+      'just-got-brief': [
+        { id: 'fw-jtbd', name: 'Jobs to Be Done', label: 'Start here', why: 'Reframe requirements as user progress' },
+        { id: 'fw-ps', name: 'Problem Statement', label: 'Align', why: 'One sentence defining problem and success' },
+        { id: 'fw-heart', name: 'HEART', label: 'Metrics', why: 'Define success metrics now not after launch' }
+      ],
+      'feels-like-solution': [
+        { id: 'fw-jtbd', name: 'Jobs to Be Done', label: 'Reframe first', why: 'Convert prescribed features to user jobs' },
+        { id: 'fw-5whys', name: '5 Whys', label: 'Root cause', why: 'Prescribed solution treats symptom' },
+        { id: 'fw-ps', name: 'Problem Statement', label: 'Validate', why: 'Write the real problem and validate with PM' }
+      ],
+      'users-not-adopting': [
+        { id: 'fw-forces', name: 'Forces of Progress', label: 'Map forces', why: 'Push/Pull/Anxiety/Habit' },
+        { id: 'fw-jtbd', name: 'Jobs to Be Done', label: 'Jobs', why: 'Understand what job users are trying to do' },
+        { id: 'fw-assumption', name: 'Assumption Mapping', label: 'Risks', why: 'Check "users will switch if…" assumptions' }
+      ],
+      'too-many-features': [
+        { id: 'fw-kano', name: 'Kano', label: 'Categorise', why: 'Must-have vs performance vs delighter' },
+        { id: 'fw-moscow', name: 'MoSCoW', label: 'Boundary', why: 'Draw the line on what ships' },
+        { id: 'fw-rice', name: 'RICE', label: 'Sequence', why: 'Defensible data-backed order' }
+      ],
+      'need-directions': [
+        { id: 'fw-hmw', name: 'How Might We', label: 'Open up', why: 'Aim for 3+ HMWs' },
+        { id: 'fw-ost', name: 'Opportunity Solution Tree', label: 'Map', why: 'Connect solution directions to outcome' }
+      ],
+      'scope-creep': [
+        { id: 'fw-moscow', name: 'MoSCoW', label: 'Hard boundary', why: 'Name Won\'t list explicitly' },
+        { id: 'fw-shapeup', name: 'Shape Up Pitch', label: 'Appetite', why: 'Set time budget before scope' }
+      ],
+      'missing-metrics': [
+        { id: 'fw-heart', name: 'HEART', label: 'GSM', why: 'Goal → Signal → Metric for 2–3 dimensions' },
+        { id: 'fw-ps', name: 'Problem Statement', label: 'Success line', why: 'Add "We\'ll know we\'ve succeeded when…"' }
+      ],
+      'high-risk': [
+        { id: 'fw-assumption', name: 'Assumption Mapping', label: 'Risk map', why: 'Importance × Evidence' },
+        { id: 'fw-5whys', name: '5 Whys', label: 'Sanity check', why: 'Check the problem statement itself' },
+        { id: 'fw-jtbd', name: 'Jobs to Be Done', label: 'Outcome', why: 'Validate the outcome' }
+      ],
+      'writing-brief': [
+        { id: 'fw-shapeup', name: 'Shape Up Pitch', label: 'Format', why: 'Problem/Appetite/Solution/Rabbit holes/No-gos' },
+        { id: 'fw-ps', name: 'Problem Statement', label: 'First', why: 'Write this first' },
+        { id: 'fw-assumption', name: 'Assumption Mapping', label: 'Assumptions', why: 'Map your own assumptions before sharing' }
+      ]
+    };
+
+    function setSituation(chip, sit) {
+      document.querySelectorAll('.sit-chip').forEach(function (c) { c.classList.remove('active'); });
+      chip.classList.add('active');
+
+      var cards = document.querySelectorAll('.fw-card');
+      var visible = 0;
+      cards.forEach(function (card) {
+        if (sit === 'all') {
+          card.classList.remove('sit-hidden');
+          visible++;
+        } else {
+          var sits = (card.getAttribute('data-sits') || '').split(/\s+/);
+          var match = sits.indexOf(sit) !== -1;
+          card.classList.toggle('sit-hidden', !match);
+          if (match) visible++;
+        }
+      });
+
+      var bar = document.getElementById('fw-count-bar');
+      if (bar) {
+        if (sit === 'all') bar.textContent = 'Showing all 13 frameworks — click any card to expand it';
+        else bar.textContent = 'Showing ' + visible + ' framework' + (visible === 1 ? '' : 's') + ' for this situation — click any card to expand it';
+      }
+
+      var panel = document.getElementById('rec-panel');
+      if (!panel) return;
+      if (sit === 'all') {
+        panel.classList.remove('visible');
+        panel.innerHTML = '';
+        return;
+      }
+      var recs = sitRecommendations[sit] || [];
+      panel.innerHTML = '<p class="eyebrow" style="margin-top:0">Recommended</p>';
+      recs.forEach(function (r, i) {
+        var div = document.createElement('div');
+        div.className = 'rec-item' + (i === 0 ? ' primary' : '');
+        div.innerHTML = '<div class="rec-label">' + (r.label || '') + '</div><div class="rec-name">' + r.name + '</div><p class="why">' + r.why + '</p>';
+        div.onclick = function () { scrollToFw(r.id); };
+        panel.appendChild(div);
+      });
+      panel.classList.add('visible');
+    }
+
+    function scrollToFw(id) {
+      function doScroll() {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('sit-hidden');
+        el.classList.add('open');
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.querySelectorAll('.fw-card').forEach(function (c) { c.classList.remove('fw-highlight'); });
+        el.classList.add('fw-highlight');
+        setTimeout(function () { el.classList.remove('fw-highlight'); }, 2000);
+      }
+      if (location.hash !== '#frameworks') {
+        location.hash = 'frameworks';
+        setTimeout(doScroll, 80);
+      } else {
+        doScroll();
+      }
+    }
+
+    function toggleFwCard(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.toggle('open');
+    }
+
+    updateProgressDots();
+  </script>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span class="footer-brand">Design Brief Field Guide</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#home">Home</a>
+        <a href="#anatomy">Anatomy &amp; Score</a>
+        <a href="#playbook">Playbook</a>
+        <a href="#frameworks">Frameworks</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
+
