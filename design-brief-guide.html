@@ -1642,6 +1642,9 @@ Success metric: [What will be measured and by how much, e.g. "booking completion
             <p><strong>When to use:</strong> When a brief describes what to build but not why. When you suspect the specified feature isn't the best solution. When you need to align PM and design on the actual user goal.</p>
             <p><strong>Formula:</strong> <strong>When</strong> [situation/trigger], <strong>I want to</strong> [motivation/action], <strong>so I can</strong> [desired outcome/progress].</p>
             <p><strong>Example:</strong> Brief: "Add a filter to search results." → JTBD: "When I'm looking at 40+ results and feel overwhelmed, I want to quickly narrow to options that fit my constraints, so I can make a confident choice without second-guessing myself." → This opens up: maybe the fix is smarter defaults, not a filter.</p>
+            <p><strong>Don't use when:</strong> The brief already frames requirements in user terms and you agree with the framing. Skip it for small iteration work on features you know well — JTBD adds overhead when the user goal is already obvious to everyone on the team.</p>
+            <p><strong>Common mistake:</strong> Writing the job at solution level — "When I want to filter by price" instead of "When I'm overwhelmed by options and afraid of choosing wrong." If your "I want to" mentions a UI element, go one level up to the underlying motivation.</p>
+            <div class="fw-link-row"><span class="fw-chip" onclick="scrollToFw('fw-forces')" role="button" tabindex="0">Forces of Progress →</span><span class="fw-chip" onclick="scrollToFw('fw-ps')" role="button" tabindex="0">Problem Statement →</span><span class="fw-chip" onclick="scrollToFw('fw-5whys')" role="button" tabindex="0">5 Whys →</span></div>
           </div></div>
         </article>
 
@@ -1658,6 +1661,8 @@ Success metric: [What will be measured and by how much, e.g. "booking completion
             <p><strong>When to use:</strong> When you're designing a feature that requires users to change existing behaviour. When adoption is lower than expected. When users say they "like" a feature but don't use it.</p>
             <p><strong>Formula:</strong> Switching happens when <strong>Push</strong> (frustration with current) + <strong>Pull</strong> (appeal of new) outweighs <strong>Anxiety</strong> (fear of switching) + <strong>Habit</strong> (inertia of current behaviour).</p>
             <p><strong>Example:</strong> New messaging feature — Push: "I miss host responses because I don't check the app." Pull: "I'd see my messages immediately." Anxiety: "Will I get too many notifications?" Habit: "I always just use email." → Design implication: the Anxiety (notification overload) is the real barrier, not the Push or Pull. Design should lead with notification controls, not messaging features.</p>
+            <p><strong>Don't use when:</strong> Designing a first-in-category feature with no existing user behaviour to displace — there's no Habit force to map if users have no current solution. Also skip when the team already understands why adoption is low and just needs design direction, not diagnosis.</p>
+            <div class="fw-link-row"><span class="fw-chip" onclick="scrollToFw('fw-jtbd')" role="button" tabindex="0">Jobs to Be Done →</span><span class="fw-chip" onclick="scrollToFw('fw-assumption')" role="button" tabindex="0">Assumption Mapping →</span></div>
           </div></div>
         </article>
 
@@ -1674,6 +1679,9 @@ Success metric: [What will be measured and by how much, e.g. "booking completion
             <p><strong>When to use:</strong> When the problem statement feels like a symptom of something deeper. When the brief describes a recurring issue. When you suspect the prescribed solution is treating the wrong thing.</p>
             <p><strong>Formula:</strong> State the problem. Ask "Why does this happen?" five times, each time using the previous answer as the new problem.</p>
             <p><strong>Example:</strong> "60% of users drop off at search results." Why? → Can't find right option. Why? → Results don't match what they described. Why? → Algorithm doesn't use their full input. Why? → Input form doesn't capture enough preference detail. Root cause: Fix the search input form, not the results filter.</p>
+            <p><strong>Don't use when:</strong> The root cause is already validated by research — running 5 Whys on a known problem wastes PM goodwill. Also avoid when each step would require data you don't have; speculation at step 3 produces a false root cause that's worse than no root cause at all.</p>
+            <p><strong>Common mistake:</strong> Stopping at the first plausible answer and treating it as the root cause. "Users don't see the button" feels causal but usually isn't — push until you reach something both designable and verifiably causal, not just plausible.</p>
+            <div class="fw-link-row"><span class="fw-chip" onclick="scrollToFw('fw-jtbd')" role="button" tabindex="0">Jobs to Be Done →</span><span class="fw-chip" onclick="scrollToFw('fw-ps')" role="button" tabindex="0">Problem Statement →</span><span class="fw-chip" onclick="scrollToFw('fw-assumption')" role="button" tabindex="0">Assumption Mapping →</span></div>
           </div></div>
         </article>
 
@@ -1690,6 +1698,8 @@ Success metric: [What will be measured and by how much, e.g. "booking completion
             <p><strong>When to use:</strong> When a brief has no user research. When you're designing a high-stakes or first-in-category experience. Before sharing a brief with the design team.</p>
             <p><strong>Formula:</strong> List all assumptions embedded in the brief. Plot each on a 2×2: Importance (high/low) vs Evidence (strong/weak). High importance + weak evidence = test before designing.</p>
             <p><strong>Example:</strong> "Users will increase booking rate if we add a price comparison tool." Assumptions: (1) Price is the primary decision factor [High importance, Low evidence — test first]; (2) Users compare prices across sessions [Medium importance, Medium evidence]; (3) A comparison tool is technically feasible in sprint [High importance, High evidence — safe to assume].</p>
+            <p><strong>Don't use when:</strong> You have strong user research covering the key questions — mapping assumptions you already have evidence for creates overhead without insight. Don't use it as a delay tactic; map only the assumptions that actually block design decisions from moving forward.</p>
+            <div class="fw-link-row"><span class="fw-chip" onclick="scrollToFw('fw-5whys')" role="button" tabindex="0">5 Whys →</span><span class="fw-chip" onclick="scrollToFw('fw-jtbd')" role="button" tabindex="0">Jobs to Be Done →</span><span class="fw-chip" onclick="scrollToFw('fw-ps')" role="button" tabindex="0">Problem Statement →</span></div>
           </div></div>
         </article>
 
@@ -1709,6 +1719,8 @@ Success metric: [What will be measured and by how much, e.g. "booking completion
             <p><strong>When to use:</strong> At the start of any design project. When the brief describes a feature without explaining the user problem. When you want to validate shared understanding with the PM.</p>
             <p><strong>Formula:</strong> <strong>[User]</strong> needs a way to <strong>[action/goal]</strong> because <strong>[insight/barrier]</strong>. We'll know we've succeeded when <strong>[measurable outcome]</strong>.</p>
             <p><strong>Example:</strong> "First-time guests on mobile need a way to message hosts before booking because they're anxious about choosing wrong and can't assess trust from photos alone. We'll know we've succeeded when the message-to-booking conversion rate reaches 45% (from 23%) within 60 days of launch."</p>
+            <p><strong>Don't use when:</strong> The brief already contains a clear, user-centered problem statement you agree with after reading it twice. Rewriting good framing for its own sake adds no value — use this to translate a solution-first brief, not to redo work that's already solid.</p>
+            <div class="fw-link-row"><span class="fw-chip" onclick="scrollToFw('fw-hmw')" role="button" tabindex="0">How Might We →</span><span class="fw-chip" onclick="scrollToFw('fw-jtbd')" role="button" tabindex="0">Jobs to Be Done →</span><span class="fw-chip" onclick="scrollToFw('fw-heart')" role="button" tabindex="0">HEART →</span></div>
           </div></div>
         </article>
 
@@ -1728,6 +1740,9 @@ Success metric: [What will be measured and by how much, e.g. "booking completion
             <p><strong>When to use:</strong> When you have a solid problem statement but need to explore multiple solution directions. When the team is locked into one solution. When you want to generate diverse concepts before converging.</p>
             <p><strong>Formula:</strong> Convert problem statements into "How might we…" questions. Each well-scoped HMW opens one design direction. Aim for 3–5 before converging.</p>
             <p><strong>Example:</strong> Problem: "Users feel overwhelmed by too many search results and don't convert." → HMWs: "How might we help users quickly narrow to options that fit their constraints?" / "How might we reduce the number of decisions users need to make?" / "How might we increase users' confidence in their choice before they click through?" → Each HMW is a different design direction: filters, smart defaults, or social proof.</p>
+            <p><strong>Don't use when:</strong> The problem isn't clearly defined yet — HMW on a fuzzy problem produces unusable directions. Get a solid problem statement first. Also avoid when the team needs to converge, not diverge; HMW generates more options, which is the opposite of what a late-stage project needs.</p>
+            <p><strong>Common mistake:</strong> Scoping HMWs too broadly ("How might we make search better?") or too narrowly ("How might we add a filter?"). A well-scoped HMW names a specific user tension without specifying a solution — it should feel slightly uncomfortable, like it could be answered in at least three genuinely different ways.</p>
+            <div class="fw-link-row"><span class="fw-chip" onclick="scrollToFw('fw-ps')" role="button" tabindex="0">Problem Statement →</span><span class="fw-chip" onclick="scrollToFw('fw-ost')" role="button" tabindex="0">Opportunity Solution Tree →</span></div>
           </div></div>
         </article>
 
@@ -1743,7 +1758,14 @@ Success metric: [What will be measured and by how much, e.g. "booking completion
           <div class="fw-body"><div class="fw-inner">
             <p><strong>When to use:</strong> When you have multiple possible solutions and need to show how they relate to the same goal. When the team is debating which solution is "right" without a shared frame. When you want to make trade-offs legible to stakeholders.</p>
             <p><strong>Formula:</strong> Start with the desired outcome. Branch into opportunities (user needs/problems). Branch each opportunity into possible solutions. Solutions connect to outcomes, making trade-offs visible.</p>
-            <p><strong>Example:</strong> Outcome: Increase booking confidence → Opportunity: Users can't assess host trust → Solutions: (a) verified reviews, (b) host video intro, (c) instant messaging. All three solutions address the same opportunity but have different effort/impact profiles.</p>
+            <p><strong>Example:</strong> Outcome: Increase booking confidence → split into two opportunities: (A) Users can't assess host trust from photos alone; (B) Users don't know what to expect on arrival.</p>
+            <ul style="margin:0.35rem 0 0.75rem;padding-left:1.25rem;display:flex;flex-direction:column;gap:0.3rem">
+              <li><strong>Under A:</strong> verified reviews with response rate shown / 30-second host video intro / instant messaging before booking</li>
+              <li><strong>Under B:</strong> detailed house-rules checklist / previous guest arrival notes</li>
+            </ul>
+            <p>You don't solve all branches at once. Pick the opportunity with the strongest evidence first, then the solution within it with the best effort/impact ratio. The tree makes that trade-off visible — it's a map, not a backlog.</p>
+            <p><strong>Don't use when:</strong> You're working on a small, well-scoped feature with one clear solution direction — OST is an exploration and alignment tool, not a justification device. Using it to make a pre-decided solution look thorough wastes time and erodes credibility with the team.</p>
+            <div class="fw-link-row"><span class="fw-chip" onclick="scrollToFw('fw-hmw')" role="button" tabindex="0">How Might We →</span><span class="fw-chip" onclick="scrollToFw('fw-jtbd')" role="button" tabindex="0">Jobs to Be Done →</span></div>
           </div></div>
         </article>
 
@@ -1760,6 +1782,8 @@ Success metric: [What will be measured and by how much, e.g. "booking completion
             <p><strong>When to use:</strong> When writing a brief or project pitch. When scope keeps expanding. When you need to defend a smaller, better-scoped project to stakeholders who want everything.</p>
             <p><strong>Formula:</strong> Five sections — (1) <strong>Problem</strong>: the raw idea and what's wrong now; (2) <strong>Appetite</strong>: how much time we're willing to spend (2 weeks/6 weeks); (3) <strong>Solution</strong>: rough concept, not a spec; (4) <strong>Rabbit holes</strong>: specific things we're not doing; (5) <strong>No-gos</strong>: things explicitly out of scope.</p>
             <p><strong>Example:</strong> Appetite: 2 weeks. Problem: Hosts miss guest messages because they don't check the app. Solution: Push notification with one-tap reply. Rabbit holes: Don't build a full notification settings system — just on/off. No-gos: No SMS integration this sprint.</p>
+            <p><strong>Don't use when:</strong> Your team doesn't use appetite-based planning — the Appetite section only works when engineering and PM have bought into fixed-time, variable-scope. Used alone by a designer, it reads as unilateral scope reduction rather than structured planning and will be ignored or overridden.</p>
+            <div class="fw-link-row"><span class="fw-chip" onclick="scrollToFw('fw-moscow')" role="button" tabindex="0">MoSCoW →</span><span class="fw-chip" onclick="scrollToFw('fw-ps')" role="button" tabindex="0">Problem Statement →</span></div>
           </div></div>
         </article>
 
@@ -1779,6 +1803,8 @@ Success metric: [What will be measured and by how much, e.g. "booking completion
             <p><strong>When to use:</strong> When you have too many features in a brief and need to focus design effort. When stakeholders treat all features as equally important. When you want to protect the "must-have" quality before adding polish.</p>
             <p><strong>Formula:</strong> Sort features into three categories — (1) <strong>Must-haves</strong> (Basic): Expected. Their absence causes severe dissatisfaction; their presence is invisible. Must be flawless. (2) <strong>Performance</strong>: More = better. Users notice and reward these proportionally. (3) <strong>Delighters</strong> (Excitement): Unexpected. They surprise and delight, but their absence isn't noticed.</p>
             <p><strong>Example:</strong> Messaging feature — Must-have: message delivered and received reliably; Performance: message send speed, read receipts; Delighter: animated reactions to messages. Design implication: Spend 70% of design effort on reliability and speed before touching reactions.</p>
+            <p><strong>Don't use when:</strong> You have clear, data-backed priorities — Kano is for understanding the nature of value, not ranking already-known priorities. Don't use it to delay a decision that user research or business data has already made clear.</p>
+            <div class="fw-link-row"><span class="fw-chip" onclick="scrollToFw('fw-moscow')" role="button" tabindex="0">MoSCoW →</span><span class="fw-chip" onclick="scrollToFw('fw-rice')" role="button" tabindex="0">RICE →</span><span class="fw-chip" onclick="scrollToFw('fw-ice')" role="button" tabindex="0">ICE →</span></div>
           </div></div>
         </article>
 
@@ -1795,6 +1821,8 @@ Success metric: [What will be measured and by how much, e.g. "booking completion
             <p><strong>When to use:</strong> When stakeholders are debating feature priority. When you need to present a priority order and defend it with data. When you have more features than sprints.</p>
             <p><strong>Formula:</strong> RICE score = (Reach × Impact × Confidence) ÷ Effort. Reach: how many users affected per quarter. Impact: 3=massive, 2=high, 1=medium, 0.5=low, 0.25=minimal. Confidence: 100%=high, 80%=medium, 50%=low. Effort: person-weeks.</p>
             <p><strong>Example:</strong> Filter feature — Reach: 2,000 users/quarter × Impact: 2 (high) × Confidence: 80% ÷ Effort: 2 weeks = RICE score of 1,600. Smart defaults — Reach: 2,000 × Impact: 1 × Confidence: 50% ÷ Effort: 1 week = 1,000. → Filter scores higher; prioritise first.</p>
+            <p><strong>Don't use when:</strong> You don't have real Reach data — a RICE score built on guessed numbers is false precision that can mislead the whole team. Use ICE instead when reach is unknown. Also skip it when the decision involves compliance, accessibility, or user safety; those factors aren't scorable and should override any RICE rank.</p>
+            <div class="fw-link-row"><span class="fw-chip" onclick="scrollToFw('fw-ice')" role="button" tabindex="0">ICE (lighter alternative) →</span><span class="fw-chip" onclick="scrollToFw('fw-moscow')" role="button" tabindex="0">MoSCoW →</span><span class="fw-chip" onclick="scrollToFw('fw-kano')" role="button" tabindex="0">Kano →</span></div>
           </div></div>
         </article>
 
@@ -1810,7 +1838,23 @@ Success metric: [What will be measured and by how much, e.g. "booking completion
           <div class="fw-body"><div class="fw-inner">
             <p><strong>When to use:</strong> When you need a fast priority sort and don't have Reach data. When RICE feels too heavyweight for the decision. Good for sprint planning with a small team.</p>
             <p><strong>Formula:</strong> ICE score = Impact × Confidence × Ease (1–10 each). Impact: how much will this move the metric? Confidence: how sure are you of that impact? Ease: how easy is it to implement?</p>
-            <p><strong>Example:</strong> Dark mode — Impact: 4, Confidence: 6, Ease: 5 = ICE 120. Notification badge — Impact: 8, Confidence: 8, Ease: 8 = ICE 512. → Notification badge first.</p>
+            <p><strong>Example:</strong> Three candidates for next sprint — scored 1–10 on each dimension:</p>
+            <div class="score-levels" style="gap:0.5rem;margin:0.35rem 0 0.75rem">
+              <div class="score-level" style="flex-direction:column;align-items:flex-start;gap:0.1rem">
+                <span class="score-pts">Notification badge — ICE 512</span>
+                <span class="score-desc">Impact 8 × Confidence 8 × Ease 8. Re-engagement data exists, implementation is understood. → Prioritise first.</span>
+              </div>
+              <div class="score-level" style="flex-direction:column;align-items:flex-start;gap:0.1rem">
+                <span class="score-pts">Search filter redesign — ICE 245</span>
+                <span class="score-desc">Impact 7 × Confidence 7 × Ease 5. High impact but cross-team complexity drags Ease. → Sprint after badge.</span>
+              </div>
+              <div class="score-level" style="flex-direction:column;align-items:flex-start;gap:0.1rem">
+                <span class="score-pts">Dark mode — ICE 120</span>
+                <span class="score-desc">Impact 4 × Confidence 6 × Ease 5. Easy to build but low impact for this product stage. → Won't have now.</span>
+              </div>
+            </div>
+            <p><strong>Don't use when:</strong> The decision involves legal, accessibility, or safety concerns — ICE's simple 1–10 scale can systematically underprice risk. Also avoid when Confidence is genuinely unknown; low-confidence ICE scores are just guessing with extra steps.</p>
+            <div class="fw-link-row"><span class="fw-chip" onclick="scrollToFw('fw-rice')" role="button" tabindex="0">RICE (more rigorous) →</span><span class="fw-chip" onclick="scrollToFw('fw-moscow')" role="button" tabindex="0">MoSCoW →</span></div>
           </div></div>
         </article>
 
@@ -1830,6 +1874,8 @@ Success metric: [What will be measured and by how much, e.g. "booking completion
             <p><strong>When to use:</strong> When scope is ambiguous. When stakeholders keep adding to a sprint. When you want to protect the core experience from being diluted by adjacent requests.</p>
             <p><strong>Formula:</strong> Sort every feature/flow into: <strong>Must have</strong>: non-negotiable for this sprint; <strong>Should have</strong>: important but not critical; <strong>Could have</strong>: nice-to-have if time allows; <strong>Won't have (now)</strong>: explicitly deferred — write this list as carefully as the Must list.</p>
             <p><strong>Example:</strong> Search filter sprint — Must: filter by price and rating, empty state when no results, error state. Should: filter by distance, save last filter. Could: filter animations. Won't have now: filter presets, host-side filter settings. → Sharing the "Won't have now" list with stakeholders is as important as the Must list — it makes the scope boundary visible.</p>
+            <p><strong>Don't use when:</strong> You're still in discovery and don't know what you're building — MoSCoW is a scoping tool, not a problem-finding one. It also requires genuine PM and engineering buy-in; a designer running it solo creates a list that gets ignored the moment someone senior adds "one more thing."</p>
+            <div class="fw-link-row"><span class="fw-chip" onclick="scrollToFw('fw-shapeup')" role="button" tabindex="0">Shape Up →</span><span class="fw-chip" onclick="scrollToFw('fw-rice')" role="button" tabindex="0">RICE →</span><span class="fw-chip" onclick="scrollToFw('fw-ice')" role="button" tabindex="0">ICE →</span></div>
           </div></div>
         </article>
 
@@ -1848,7 +1894,14 @@ Success metric: [What will be measured and by how much, e.g. "booking completion
           <div class="fw-body"><div class="fw-inner">
             <p><strong>When to use:</strong> When a brief is missing success metrics. When you want to measure a feature's impact on user experience. When "did it work?" is unclear.</p>
             <p><strong>Formula:</strong> For each relevant dimension, define <strong>Goal → Signal → Metric</strong>. Dimensions: Happiness (user satisfaction/attitude), Engagement (depth of interaction), Adoption (new user uptake), Retention (do users return?), Task Success (can users complete what they came to do?). Pick 2–3 dimensions that matter most — not all five apply to every feature.</p>
-            <p><strong>Example (search results redesign):</strong> Task Success — Goal: users find &amp; select a result | Signal: result selected after search | Metric: search-to-selection rate &gt;52%. Happiness — Goal: confidence in choice | Signal: post-booking rating | Metric: satisfaction &gt;4.2/5. Engagement — Goal: users explore before deciding | Signal: results scrolled | Metric: median scroll depth &gt;3 results.</p>
+            <p><strong>Example (notification badge feature):</strong> Three dimensions selected — Task Success, Adoption, Happiness. Retention and Engagement skipped: retention is a 90-day metric, irrelevant to a badge MVP; engagement measures depth of use once back, but first we need to establish whether users return at all.</p>
+            <ul style="margin:0.35rem 0 0.75rem;padding-left:1.25rem;display:flex;flex-direction:column;gap:0.4rem">
+              <li><strong>Task Success</strong> — Goal: user sees badge and opens app | Signal: app open within 4 hrs of new message | Metric: 4-hour return rate &gt;30% (baseline: 12%)</li>
+              <li><strong>Adoption</strong> — Goal: users keep notifications enabled | Signal: notification opt-out event | Metric: &lt;15% opt-out in first 30 days</li>
+              <li><strong>Happiness</strong> — Goal: badge doesn't feel intrusive | Signal: notification settings changed to "off" within first week | Metric: &lt;10% of users disable within 7 days of first badge</li>
+            </ul>
+            <p><strong>Don't use when:</strong> The feature is too small or too early-stage to justify instrumentation, or it's a visual-only update with no behavioural metric to define. Don't use HEART to retrofit metrics to decisions already made — its value is in defining success before you design, not justifying it after.</p>
+            <div class="fw-link-row"><span class="fw-chip" onclick="scrollToFw('fw-ps')" role="button" tabindex="0">Problem Statement →</span><span class="fw-chip" onclick="scrollToFw('fw-rice')" role="button" tabindex="0">RICE →</span></div>
           </div></div>
         </article>
       </div>
